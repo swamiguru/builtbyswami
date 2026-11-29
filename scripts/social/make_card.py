@@ -107,35 +107,146 @@ def _pick_palette(seed):
     return _PALETTE[h % len(_PALETTE)]
 
 def _has_text(path):
-    """True if the illustration contains real lettering. Gemini sometimes
-    ignores "no text" and bakes in gibberish words; catch it with tesseract
-    (CLI) so the caller can retry. Best-effort: if OCR is unavailable or
-    errors, return False -- never block a publish."""
-    import subprocess, re
+    """True only for confident lettering. Gemini sometimes bakes words into
+    the picture; catch it with tesseract so the caller can retry. Film grain
+    and halftone produce low-confidence noise (49 or less in tests, 29 Nov),
+    so only words read at 70+ count. Best-effort: never block a publish."""
+    import subprocess, csv, io, re
     for binp in ("/opt/homebrew/bin/tesseract", "tesseract"):
         try:
-            out = subprocess.run([binp, path, "stdout", "--psm", "11"],
+            out = subprocess.run([binp, path, "stdout", "--psm", "11", "tsv"],
                                  capture_output=True, text=True, timeout=20)
-            return bool(re.search(r"[A-Za-z]{3,}", out.stdout or ""))
+            rows = csv.DictReader(io.StringIO(out.stdout or ""), delimiter="\t",
+                                  quoting=csv.QUOTE_NONE)
+            return any(re.search(r"[A-Za-z]{3,}", r.get("text") or "")
+                       and float(r.get("conf") or -1) >= 70 for r in rows)
         except FileNotFoundError:
             continue
         except Exception:
             return False
     return False
 
-def generate_illustration(pillar, hook, sub, illus_path):
-    """Write a full-bleed, on-brand, text-free illustration for this story
-    to illus_path. Returns True on success, False on ANY failure (missing
-    key, network error, bad response, timeout) -- callers must treat False
-    as "no illustration available" and fall back, never raise."""
-    if os.path.exists(illus_path):
-        return True  # already made this run/day -- don't re-spend the call
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        return False
-    story = f"{pillar}: {hook}" + (f" -- {sub}" if sub else "")
+# --- Daily Five art direction (30 Nov) ----------------------------------
+# "Photograph the thing, then work on the print." Details in the Long Press
+# project doc claude/longpress-art-direction.md. Known Issue keeps the older
+# flat prompt (_flat_prompt) until its own treatment ships.
+#
+# The daily task can art-direct each story by writing
+# art_briefs_<DATE>.json beside the cards before it runs this script:
+#   {"1": {"treatment": "cutout|misprint|flash", "subject": "...",
+#          "colours": "name #HEX, name #HEX, lime #CDE063"}, "2": {...}}
+# Without that file the model gets only the card hook, with the treatment
+# and colours rotated by slot.
+_ART_HOUSE = """You are making editorial art for a technology publication. It must look
+like the work of a magazine art director who photographed real objects and then
+worked on the print by hand. It must not look like digital vector art or a 3D render.
+
+Photographic truth: real materials with real flaws (dust, scuffs, creases,
+fingerprints, uneven paper edges), one consistent light source with believable
+shadows, natural skin texture on any hands.
+Print finish: visible film grain, coarse halftone dots in the shadows, ink that
+sits slightly off register, matte paper. No glossy sheen, no glow, no smooth
+digital gradient.
+Composition: asymmetric and confident. One large subject, cropped by at least one
+side of the frame, with one area of calm empty colour. Keep the point of the
+picture inside the middle three quarters of the frame height, because the top and
+bottom strips are sometimes trimmed.
+
+Never include: any lettering, numbers or symbols that read as writing; any logo,
+brand mark or app icon; any identifiable person or face; a recognisable branded
+device (a phone, if one appears, is a plain unbranded handset); fake app screens;
+currency notes; government emblems; padlocks, keyholes, balance scales or
+hourglasses; checkerboard corner blocks; scattered plus signs, sparkles or
+confetti; robots; circuit-brain imagery."""
+
+_ART_TREATMENTS = {
+    "cutout": """TREATMENT: hand-cut photo collage. Photographic elements cut out with
+slightly wobbly scissor edges and a thin off-white paper border, each casting a
+short soft shadow. Photos are toned to one colour (duotone). Behind them, two or
+three large torn or cut fields of flat painted paper. One hand-made mark only: a
+loose grease-pencil circle or a strip of masking tape.""",
+    "misprint": """TREATMENT: three-ink screen print made from a real photograph. The
+photo is broken into coarse halftone, printed in three spot inks that are visibly
+offset from each other by a few millimetres, with overprinted darker colour where
+they cross. Flat saturated ground. Uneven ink coverage.""",
+    "flash": """TREATMENT: real studio still life, shot on film with a direct hard
+flash on a seamless painted paper sweep. Crisp hard-edged shadow thrown to one
+side. Deadpan and witty. Slightly imperfect styling, as if built by hand on a table.""",
+}
+_TREATMENT_ORDER = ("cutout", "misprint", "flash")
+
+# Used only when there is no brief, so five stories never share one scheme.
+_ART_COLOURS = [
+    "tomato #E4572E, cream #F3EEE1",
+    "cobalt #2F4BA8, off-white #F3EEE1",
+    "bubblegum pink #EE8FA9, ink #131218",
+    "bottle green #1F5C4A, mustard #D9A441",
+    "tangerine #F28C28, pale blue #BFD7EA",
+    "oxblood #7A2E2A, putty #CFC6B4",
+    "violet #5B4B9A, peach #F4B393",
+]
+
+def _art_slot(illus_path):
+    """(slot, date) from illustration_3_hook_2026-11-30.png, else (None, None)."""
+    import re
+    m = re.match(r"illustration_(\d+)_hook_(\d{4}-\d{2}-\d{2})\.png$",
+                 os.path.basename(illus_path))
+    return (int(m.group(1)), m.group(2)) if m else (None, None)
+
+def _art_brief(illus_path):
+    """The art director's brief for this slot, or {}. A bad file never blocks."""
+    slot, date = _art_slot(illus_path)
+    if slot is None:
+        return {}
+    path = os.path.join(os.path.dirname(os.path.abspath(illus_path)),
+                        f"art_briefs_{date}.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            brief = json.load(f).get(str(slot)) or {}
+        return {k: v.strip() for k, v in brief.items()
+                if isinstance(v, str) and v.strip()}
+    except Exception as e:
+        print(f"illustration: art brief ignored ({e})", file=sys.stderr)
+        return {}
+
+def _art_prompt(story, illus_path):
+    import hashlib
+    brief = _art_brief(illus_path)
+    slot, date = _art_slot(illus_path)
+    if slot is not None:
+        turn = slot + int(date.replace("-", ""))
+    else:
+        turn = int(hashlib.md5(story.encode()).hexdigest(), 16)
+    key = brief.get("treatment", "").lower()
+    if key not in _ART_TREATMENTS:
+        key = _TREATMENT_ORDER[turn % len(_TREATMENT_ORDER)]
+    subject = brief.get("subject") or (
+        "one real physical object or scene that stands for this story, "
+        "with one surprising but truthful visual twist: " + story)
+    colours = brief.get("colours") or (
+        _ART_COLOURS[turn % len(_ART_COLOURS)] + ", lime #CDE063 on exactly one element")
+    print(f"illustration: slot={slot} treatment={key} "
+          f"brief={'yes' if brief.get('subject') else 'no'}", file=sys.stderr)
+    return (f"{_ART_HOUSE}\n\n{_ART_TREATMENTS[key]}\n\nSUBJECT: {subject}\n"
+            f"Colours: {colours}.\n\nFrame: square 1:1, full-bleed to every edge. No border.")
+
+def _compress_png(path):
+    """The model returns JPEG bytes. Save a real PNG in 256 dithered colours:
+    grain survives, and the file stays near the old size (about 700 KB, not
+    2 MB). Never raises."""
+    try:
+        im = Image.open(path).convert("RGB")
+        q = im.quantize(colors=256, method=Image.Quantize.MEDIANCUT,
+                        dither=Image.Dither.FLOYDSTEINBERG)
+        q.save(path, format="PNG", optimize=True)
+    except Exception as e:
+        print(f"illustration: compress skipped ({e})", file=sys.stderr)
+
+def _flat_prompt(pillar, hook, story):
     bg, accent = _pick_palette(pillar + "|" + hook)
-    prompt = f"""Simple, friendly flat editorial tech illustration, square,
+    return f"""Simple, friendly flat editorial tech illustration, square,
 full-bleed, filling the entire frame edge to edge.
 
 Background: ONE flat, matte, opaque colour, {bg}, edge to edge. No gradient,
@@ -162,6 +273,20 @@ angry or shouting faces, dramatic diagonals, real people or real brand marks.
 No text of any kind: no words, letters, numbers, captions, labels or lettered
 keys. Flat vector only: no photorealism, no shadows, no 3D.
 """
+
+def generate_illustration(pillar, hook, sub, illus_path):
+    """Write a full-bleed, on-brand, text-free illustration for this story
+    to illus_path. Returns True on success, False on ANY failure (missing
+    key, network error, bad response, timeout) -- callers must treat False
+    as "no illustration available" and fall back, never raise."""
+    if os.path.exists(illus_path):
+        return True  # already made this run/day -- don't re-spend the call
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return False
+    story = f"{pillar}: {hook}" + (f" -- {sub}" if sub else "")
+    flat = pillar == "Known Issue"
+    prompt = _flat_prompt(pillar, hook, story) if flat else _art_prompt(story, illus_path)
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseModalities": ["IMAGE"],
@@ -199,11 +324,15 @@ keys. Flat vector only: no photorealism, no shadows, no 3D.
                 continue
             with open(illus_path, "wb") as f:
                 f.write(img_bytes)
-            _tighten_illustration(illus_path)
+            if flat:
+                _tighten_illustration(illus_path)
             # Gemini occasionally bakes in stray/gibberish text despite the
             # prompt. If so, retry (unless this was the last attempt -- a
             # slightly-lettered illustration still beats none).
-            if _has_text(illus_path) and attempt < _GEMINI_ATTEMPTS:
+            lettered = _has_text(illus_path)
+            if not flat:
+                _compress_png(illus_path)
+            if lettered and attempt < _GEMINI_ATTEMPTS:
                 print(f"illustration: attempt {attempt} showed stray text, retrying", file=sys.stderr)
                 continue
             return True
