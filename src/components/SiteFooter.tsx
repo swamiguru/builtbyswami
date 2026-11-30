@@ -124,7 +124,8 @@ export default function SiteFooter({ className = "" }: SiteFooterProps) {
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`@builtbyswami on ${s.name}`}
+              aria-label={s.label}
+              title={s.name}
               className="w-8.5 h-8.5 md:w-9 md:h-9 liquid-glass-pill text-m3-on-surface-variant rounded-full flex items-center justify-center hover:bg-m3-primary hover:text-m3-on-primary hover:border-m3-primary transition-colors"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true">
