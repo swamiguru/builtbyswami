@@ -3,15 +3,30 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Link } from "react-router-dom";
+import type { MouseEvent } from "react";
 
 /**
  * Brand lockup: the "S." monogram tile + the builtbyswami wordmark.
- * Uses the site's Material-3 green palette to stay on-brand.
+ * Clicking performs a full page refresh to the homepage.
  */
 export default function BrandLogo() {
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    if (window.location.pathname === "/" && !window.location.hash && !window.location.search) {
+      e.preventDefault();
+      window.location.reload();
+    }
+  };
+
   return (
-    <Link to="/" className="flex items-center gap-3 group" aria-label="builtbyswami — home">
+    <a
+      href="/"
+      onClick={handleClick}
+      className="flex items-center gap-3 group"
+      aria-label="builtbyswami — home"
+    >
       <span className="relative w-9 h-9 md:w-10 md:h-10 rounded-[13px] liquid-glass-tint flex items-center justify-center shrink-0 group-hover:scale-[1.03] transition-transform">
         <span className="display text-lg md:text-xl font-extrabold text-m3-on-surface leading-none -translate-x-[0.5px]">
           S
@@ -21,6 +36,6 @@ export default function BrandLogo() {
       <span className="display text-xl md:text-2xl font-extrabold tracking-tight text-m3-on-surface lowercase leading-none">
         built<span className="text-m3-primary">by</span>swami
       </span>
-    </Link>
+    </a>
   );
 }

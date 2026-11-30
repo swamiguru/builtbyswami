@@ -3,9 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
@@ -28,12 +27,15 @@ export default function SiteHeader() {
   const { pathname } = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-      setScrolled(currentScrollY > 8);
+      const next = (window.scrollY || 0) > 8;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
     };
 
     handleScroll();
@@ -73,50 +75,45 @@ export default function SiteHeader() {
     );
 
   const desktopLink =
-    "px-4 py-2 hover:bg-white/80 hover:text-m3-primary text-m3-on-surface rounded-m3-full transition-all whitespace-nowrap shrink-0";
+    "px-4 py-2 hover:bg-white/80 hover:text-m3-primary text-m3-on-surface rounded-m3-full transition-colors whitespace-nowrap shrink-0";
   const mobileLink =
-    "px-4 py-3 rounded-[16px] hover:bg-white/75 text-m3-on-surface transition-all";
+    "px-4 py-3 rounded-[16px] hover:bg-white/80 text-m3-on-surface transition-colors";
 
   return (
-    <>
-      <motion.header
-        className="sticky top-0 z-30 liquid-glass-bar border-b border-white/70 will-change-transform rounded-t-m3-xl md:rounded-t-[32px]"
-        initial={false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: shouldReduceMotion ? 0.05 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-        style={{
-          boxShadow: scrolled
-            ? "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px -14px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(15, 23, 42, 0.07)"
-            : "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1px 0 rgba(15, 23, 42, 0.06)",
-        }}
-      >
-        <div className="h-[64px] md:h-[74px] flex items-center justify-between px-5 sm:px-6 md:px-10">
-          <BrandLogo />
+    <header
+      className="sticky top-0 z-30 liquid-glass-bar border-b border-white/70 rounded-t-m3-xl md:rounded-t-[32px] transition-shadow duration-200"
+      style={{
+        boxShadow: scrolled
+          ? "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px -14px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(15, 23, 42, 0.07)"
+          : "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1px 0 rgba(15, 23, 42, 0.06)",
+      }}
+    >
+      <div className="h-[64px] md:h-[74px] flex items-center justify-between px-5 sm:px-6 md:px-10">
+        <BrandLogo />
 
-          {/* Desktop nav in iOS Liquid Glass capsule */}
-          <nav className="hidden md:flex items-center gap-1 p-1 rounded-m3-full liquid-glass-pill font-display font-bold text-sm">
-            {NAV.map((item) => renderItem(item, desktopLink))}
-          </nav>
+        {/* Desktop nav in iOS Liquid Glass capsule */}
+        <nav className="hidden md:flex items-center gap-1 p-1 rounded-m3-full liquid-glass-pill font-display font-bold text-sm">
+          {NAV.map((item) => renderItem(item, desktopLink))}
+        </nav>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-full liquid-glass-pill text-m3-on-surface transition-all active:scale-95 cursor-pointer"
-          >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          className="md:hidden w-11 h-11 flex items-center justify-center rounded-full liquid-glass-pill text-m3-on-surface transition-transform active:scale-95 cursor-pointer"
+        >
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
 
-        {/* Mobile dropdown */}
-        {open && (
-          <nav className="md:hidden border-t border-white/60 bg-white/70 backdrop-blur-2xl px-4 py-4 flex flex-col gap-1 font-display font-bold text-base">
-            {NAV.map((item) => renderItem(item, mobileLink))}
-          </nav>
-        )}
-      </motion.header>
-    </>
+      {/* Mobile dropdown */}
+      {open && (
+        <nav className="md:hidden border-t border-white/60 bg-white/95 backdrop-blur-md px-4 py-4 flex flex-col gap-1 font-display font-bold text-base">
+          {NAV.map((item) => renderItem(item, mobileLink))}
+        </nav>
+      )}
+    </header>
   );
 }

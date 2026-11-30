@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 
 interface CountUpProps {
@@ -18,19 +18,23 @@ export default function CountUp({
   to,
   prefix = "",
   suffix = "",
-  duration = 900,
+  duration = 800,
   className = "",
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: "some" });
   const shouldReduceMotion = useReducedMotion();
-  const [value, setValue] = useState(shouldReduceMotion ? to : 0);
 
   const decimals = Number.isInteger(to) ? 0 : (to.toString().split(".")[1]?.length ?? 1);
+  const format = (val: number) =>
+    `${prefix}${decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString()}${suffix}`;
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
     if (shouldReduceMotion) {
-      setValue(to);
+      el.textContent = format(to);
       return;
     }
     if (!isInView) return;
@@ -42,26 +46,22 @@ export default function CountUp({
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(to * eased);
+      el.textContent = format(to * eased);
 
       if (progress < 1) {
         rafId = requestAnimationFrame(step);
       } else {
-        setValue(to);
+        el.textContent = format(to);
       }
     };
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [isInView, to, duration, shouldReduceMotion]);
-
-  const formatted = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+  }, [isInView, to, prefix, suffix, decimals, duration, shouldReduceMotion]);
 
   return (
     <span ref={ref} className={className}>
-      {prefix}
-      {formatted}
-      {suffix}
+      {format(shouldReduceMotion ? to : 0)}
     </span>
   );
 }

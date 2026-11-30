@@ -78,12 +78,25 @@
   }
   body {
     @apply bg-m3-surface text-m3-on-surface antialiased;
-    background-image:
-      radial-gradient(58% 46% at 14% 4%, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 68%),
-      radial-gradient(54% 44% at 88% 10%, rgba(186, 214, 232, 0.36) 0%, rgba(186, 214, 232, 0) 68%),
-      radial-gradient(52% 45% at 50% 64%, rgba(203, 213, 225, 0.28) 0%, rgba(203, 213, 225, 0) 72%),
-      linear-gradient(180deg, #F2F5F8 0%, #F8FAFC 48%, #EEF3F7 100%);
-    background-attachment: fixed;
+    background-image: linear-gradient(180deg, #F2F5F8 0%, #F8FAFC 48%, #EEF3F7 100%);
+    overflow-x: clip;
+  }
+
+  /* GPU-composited fixed ambient glow (desktop) — avoids background-attachment: fixed
+     which forces full-viewport repaints on every scroll frame on Android Chrome & iOS Safari. */
+  @media (min-width: 768px) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(58% 46% at 14% 4%, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 68%),
+        radial-gradient(54% 44% at 88% 10%, rgba(186, 214, 232, 0.36) 0%, rgba(186, 214, 232, 0) 68%),
+        radial-gradient(52% 45% at 50% 64%, rgba(203, 213, 225, 0.28) 0%, rgba(203, 213, 225, 0) 72%);
+      transform: translateZ(0);
+    }
   }
 }
 
@@ -101,15 +114,17 @@
 
 @utility bg-grain {
   position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 140px 140px;
+  @media (min-width: 768px) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.05;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+    }
   }
 }
 
@@ -137,106 +152,158 @@
   filter: brightness(1.06);
 }
 
-/* iOS Liquid Glass Surfaces (Cool Architectural Slate + Signal Emerald) */
+/* iOS Liquid Glass Surfaces (Cool Architectural Slate + Signal Emerald)
+   Mobile (<768px) uses high-clarity frosted specular gradients with GPU backdrop-filter
+   reserved solely for the sticky bar — preventing 40+ nested offscreen blur passes that
+   cause scroll choppiness on Android Chrome and iOS Safari. */
 @utility liquid-glass-shell {
   background: linear-gradient(
     180deg,
-    rgba(252, 253, 255, 0.8) 0%,
-    rgba(241, 245, 249, 0.74) 100%
+    rgba(252, 253, 255, 0.96) 0%,
+    rgba(241, 245, 249, 0.94) 100%
   );
-  backdrop-filter: blur(28px) saturate(185%);
-  -webkit-backdrop-filter: blur(28px) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     0 0 0 1px rgba(15, 23, 42, 0.07),
     0 24px 60px -20px rgba(15, 23, 42, 0.14),
     0 8px 24px -10px rgba(15, 23, 42, 0.07);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      180deg,
+      rgba(252, 253, 255, 0.84) 0%,
+      rgba(241, 245, 249, 0.78) 100%
+    );
+  }
 }
 
 @utility liquid-glass-bar {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(244, 247, 250, 0.68) 100%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(244, 247, 250, 0.82) 100%
   );
-  backdrop-filter: blur(24px) saturate(195%);
-  -webkit-backdrop-filter: blur(24px) saturate(195%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(244, 247, 250, 0.68) 100%
+    );
+    backdrop-filter: blur(20px) saturate(185%);
+    -webkit-backdrop-filter: blur(20px) saturate(185%);
+  }
 }
 
 @utility liquid-glass-card {
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(244, 248, 251, 0.7) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(244, 248, 251, 0.92) 100%
   );
-  backdrop-filter: blur(20px) saturate(175%);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 0 rgba(15, 23, 42, 0.03),
     0 0 0 1px rgba(15, 23, 42, 0.07),
     0 10px 28px -14px rgba(15, 23, 42, 0.11);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(244, 248, 251, 0.72) 100%
+    );
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+  }
 }
 
 @utility liquid-glass-tint {
   background: linear-gradient(
     155deg,
-    rgba(236, 243, 246, 0.8) 0%,
-    rgba(224, 240, 236, 0.56) 100%
+    rgba(238, 244, 247, 0.94) 0%,
+    rgba(227, 241, 237, 0.88) 100%
   );
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
     0 0 0 1px rgba(15, 23, 42, 0.07),
     0 6px 20px -12px rgba(15, 23, 42, 0.08);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      155deg,
+      rgba(236, 243, 246, 0.82) 0%,
+      rgba(224, 240, 236, 0.6) 100%
+    );
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+  }
 }
 
 @utility liquid-glass-pill {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(241, 246, 249, 0.74) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(241, 246, 249, 0.92) 100%
   );
-  backdrop-filter: blur(18px) saturate(185%);
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
     0 0 0 1px rgba(15, 23, 42, 0.08),
     0 6px 16px -8px rgba(15, 23, 42, 0.12);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(241, 246, 249, 0.74) 100%
+    );
+    backdrop-filter: blur(14px) saturate(175%);
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+  }
 }
 
 @utility liquid-glass-primary {
   background: linear-gradient(
     180deg,
-    rgba(16, 126, 88, 0.94) 0%,
-    rgba(10, 88, 61, 0.98) 100%
+    rgba(16, 126, 88, 0.96) 0%,
+    rgba(10, 88, 61, 0.99) 100%
   );
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(6, 46, 33, 0.32),
     0 10px 24px -10px rgba(6, 78, 59, 0.42);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 126, 88, 0.94) 0%,
+      rgba(10, 88, 61, 0.98) 100%
+    );
+    backdrop-filter: blur(14px) saturate(175%);
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+  }
 }
 
 @utility liquid-glass-dark {
   background: linear-gradient(
     160deg,
-    rgba(13, 21, 28, 0.96) 0%,
-    rgba(10, 17, 24, 0.93) 100%
+    rgba(13, 21, 28, 0.98) 0%,
+    rgba(10, 17, 24, 0.97) 100%
   );
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  @media (min-width: 768px) {
+    background: linear-gradient(
+      160deg,
+      rgba(13, 21, 28, 0.96) 0%,
+      rgba(10, 17, 24, 0.93) 100%
+    );
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+  }
 }
 
 @utility m3-card {

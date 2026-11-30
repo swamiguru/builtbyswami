@@ -12,14 +12,11 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
-  Code2,
-  Cpu,
   Globe,
   Mail,
   ScanSearch,
   Server,
   Sparkles,
-  Terminal,
   X,
 } from "lucide-react";
 import { trackCta } from "../lib/analytics";
@@ -100,19 +97,26 @@ export default function Home() {
   const shouldReduceMotion = useReducedMotion();
   const [selectedOfferId, setSelectedOfferId] = useState<string>("site-health-audit");
   const [offerSelectionTrigger, setOfferSelectionTrigger] = useState(0);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const isHeroInView = useInView(heroSectionRef, { amount: 0.25 });
   const [heroWorkWithMeScope, animateHeroWorkWithMe] = useAnimate();
   const hasNudgedHeroRef = useRef(false);
+  const isFirstHeroNudgeRef = useRef(true);
+
   const bottomBookingRef = useRef<HTMLElement>(null);
-  const isBottomBookingInView = useInView(bottomBookingRef, { amount: 0.35 });
+  const isBottomBookingInView = useInView(bottomBookingRef, { amount: 0.3 });
+  const isBookingAnyInView = useInView(bottomBookingRef, { amount: 0 });
   const [workWithMeScope, animateWorkWithMe] = useAnimate();
   const hasNudgedBottomRef = useRef(false);
 
+  // Pure IntersectionObserver hero CTA nudge — zero main-thread scroll listeners
   useEffect(() => {
     if (shouldReduceMotion) return;
 
-    const triggerHeroNudge = (delay: number) => {
-      if (hasNudgedHeroRef.current || !heroWorkWithMeScope.current) return;
+    if (isHeroInView && !hasNudgedHeroRef.current && heroWorkWithMeScope.current) {
       hasNudgedHeroRef.current = true;
+      const delay = isFirstHeroNudgeRef.current ? 1.05 : 0.25;
+      isFirstHeroNudgeRef.current = false;
       void animateHeroWorkWithMe(
         heroWorkWithMeScope.current,
         {
@@ -126,27 +130,16 @@ export default function Home() {
           ease: [0.22, 1, 0.36, 1],
         }
       );
-    };
+    } else if (!isHeroInView) {
+      hasNudgedHeroRef.current = false;
+    }
+  }, [isHeroInView, shouldReduceMotion, animateHeroWorkWithMe, heroWorkWithMeScope]);
 
-    triggerHeroNudge(1.05);
-
-    const checkScrollTop = () => {
-      if (window.scrollY > 360) {
-        hasNudgedHeroRef.current = false;
-      } else if (window.scrollY <= 80) {
-        triggerHeroNudge(0.25);
-      }
-    };
-
-    window.addEventListener("scroll", checkScrollTop, { passive: true });
-    return () => window.removeEventListener("scroll", checkScrollTop);
-  }, [shouldReduceMotion, animateHeroWorkWithMe, heroWorkWithMeScope]);
-
+  // Pure IntersectionObserver booking CTA nudge — zero layout reflows during scroll
   useEffect(() => {
     if (shouldReduceMotion) return;
 
-    const triggerNudge = () => {
-      if (hasNudgedBottomRef.current || !workWithMeScope.current) return;
+    if (isBottomBookingInView && !hasNudgedBottomRef.current && workWithMeScope.current) {
       hasNudgedBottomRef.current = true;
       void animateWorkWithMe(
         workWithMeScope.current,
@@ -161,30 +154,16 @@ export default function Home() {
           ease: [0.22, 1, 0.36, 1],
         }
       );
-    };
-
-    const checkBookingScroll = () => {
-      const distanceFromBottom =
-        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-      const bookingRect = bottomBookingRef.current?.getBoundingClientRect();
-      const isFarAboveBooking = bookingRect ? bookingRect.top > window.innerHeight + 160 : false;
-
-      if (distanceFromBottom <= 120) {
-        triggerNudge();
-      } else if (!isBottomBookingInView && isFarAboveBooking) {
-        hasNudgedBottomRef.current = false;
-      }
-    };
-
-    if (isBottomBookingInView) {
-      triggerNudge();
-    } else {
-      checkBookingScroll();
+    } else if (!isBookingAnyInView) {
+      hasNudgedBottomRef.current = false;
     }
-
-    window.addEventListener("scroll", checkBookingScroll, { passive: true });
-    return () => window.removeEventListener("scroll", checkBookingScroll);
-  }, [isBottomBookingInView, shouldReduceMotion, animateWorkWithMe, workWithMeScope]);
+  }, [
+    isBottomBookingInView,
+    isBookingAnyInView,
+    shouldReduceMotion,
+    animateWorkWithMe,
+    workWithMeScope,
+  ]);
 
   usePageSeo("home");
 
@@ -211,7 +190,10 @@ export default function Home() {
         <SiteHeader />
 
         {/* Compact Above-the-Fold Hero */}
-        <section className="relative overflow-hidden px-5 sm:px-6 md:px-12 pt-5 sm:pt-6 md:pt-8 pb-6 sm:pb-7 md:pb-9 bg-gradient-to-br from-m3-surface-variant/80 via-white/60 to-m3-tertiary-container/25 border-b border-white/75">
+        <section
+          ref={heroSectionRef}
+          className="relative overflow-hidden px-5 sm:px-6 md:px-12 pt-5 sm:pt-6 md:pt-8 pb-6 sm:pb-7 md:pb-9 bg-gradient-to-br from-m3-surface-variant/80 via-white/60 to-m3-tertiary-container/25 border-b border-white/75"
+        >
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-[0.26] pointer-events-none"
@@ -225,7 +207,7 @@ export default function Home() {
           />
           <div
             aria-hidden="true"
-            className="absolute -top-24 -left-20 w-72 h-72 bg-m3-primary/8 rounded-full blur-3xl pointer-events-none"
+            className="hidden md:block absolute -top-24 -left-20 w-72 h-72 bg-m3-primary/8 rounded-full blur-3xl pointer-events-none"
           />
           <motion.div
             aria-hidden="true"
@@ -236,7 +218,7 @@ export default function Home() {
 
           <div className="relative z-10 grid md:grid-cols-[1fr_270px] lg:grid-cols-[1fr_310px] gap-4 sm:gap-5 md:gap-9 lg:gap-12 md:items-center">
             <div className="order-2 md:order-1 min-w-0">
-              {/* Single-row top status + terminal badges */}
+              {/* Top availability status badge */}
               <div className="flex flex-wrap items-center gap-2 mb-3.5 md:mb-4">
                 <img
                   src="/swami-guru-desk.webp"
@@ -250,21 +232,6 @@ export default function Home() {
                   </span>
                   Taking new engagements
                 </span>
-
-                <div className="inline-flex items-center gap-2 liquid-glass-dark rounded-lg pl-2.5 pr-3 py-1.5 shadow-sm border border-white/15 whitespace-nowrap">
-                  <span className="flex gap-1" aria-hidden="true">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f57]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
-                  </span>
-                  <span className="font-mono text-[10px] sm:text-[11px] tracking-wider font-medium text-m3-primary-container flex items-center">
-                    build &rarr; ship &rarr; repeat
-                    <span
-                      aria-hidden="true"
-                      className="inline-block w-[2px] h-[11px] bg-m3-primary-container ml-1 translate-y-px animate-[blink_1.1s_steps(1)_infinite] motion-reduce:hidden"
-                    />
-                  </span>
-                </div>
               </div>
 
               <motion.h1
@@ -372,34 +339,6 @@ export default function Home() {
               transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="hidden md:block relative order-2 w-full"
             >
-              <motion.div
-                aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute -top-3.5 -right-4 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Code2 className="w-3.5 h-3.5 text-m3-primary" />
-                TypeScript
-              </motion.div>
-              <motion.div
-                aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute top-1/3 -left-5 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, 7, 0] }}
-                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-              >
-                <Cpu className="w-3.5 h-3.5 text-m3-primary" />
-                AI-native
-              </motion.div>
-              <motion.div
-                aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute -bottom-3.5 right-4 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-              >
-                <Terminal className="w-3.5 h-3.5 text-m3-primary" />
-                Shipped in public
-              </motion.div>
-
               <TiltCard
                 max={4}
                 className="relative aspect-[4/4.2] rounded-[28px] md:rounded-[34px] overflow-hidden border border-white/60 shadow-2xl bg-m3-on-surface ring-1 ring-m3-primary/10 animate-[pulse-glow_4s_ease-in-out_infinite] motion-reduce:animate-none"
@@ -503,7 +442,7 @@ export default function Home() {
         >
           <div
             aria-hidden="true"
-            className="absolute -top-24 right-0 w-96 h-96 rounded-full bg-m3-primary/20 blur-3xl pointer-events-none"
+            className="hidden md:block absolute -top-24 right-0 w-96 h-96 rounded-full bg-m3-primary/20 blur-3xl pointer-events-none"
           />
           <div className="relative z-10 max-w-6xl mx-auto">
             <Reveal>
@@ -778,7 +717,7 @@ export default function Home() {
         >
           <div
             aria-hidden="true"
-            className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-white/12 blur-3xl pointer-events-none"
+            className="hidden md:block absolute -top-24 -right-16 w-80 h-80 rounded-full bg-white/12 blur-3xl pointer-events-none"
           />
           <Reveal y={18} className="relative z-10 max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary-container mb-2">
@@ -814,7 +753,7 @@ export default function Home() {
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 onClick={() => trackCta("consulting_email_me", "home_book")}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-white/12 backdrop-blur-md border border-white/30 text-m3-on-primary font-display font-bold px-6 py-3 rounded-m3-full hover:bg-white/20 active:scale-95 transition-all text-sm tracking-wide whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-white/14 md:backdrop-blur-md border border-white/30 text-m3-on-primary font-display font-bold px-6 py-3 rounded-m3-full hover:bg-white/22 active:scale-95 transition-all text-sm tracking-wide whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
                 Email me
