@@ -150,7 +150,12 @@ digital gradient.
 Composition: asymmetric and confident. One large subject, cropped by at least one
 side of the frame, with one area of calm empty colour. Keep the point of the
 picture inside the middle three quarters of the frame height, because the top and
-bottom strips are sometimes trimmed.
+bottom strips are sometimes trimmed. Labels cover the lower left of the picture
+on screen, so keep the point of the picture, and any small prop that carries it,
+out of the bottom third on the left side. Move it higher or further right even if
+the SUBJECT below places it there. The lime element must be unmistakably lime,
+never cream or white, and at least a fifth of the frame wide so it still reads in
+a small thumbnail.
 
 Never include: any lettering, numbers or symbols that read as writing; any logo,
 brand mark or app icon; any identifiable person or face; a recognisable branded
