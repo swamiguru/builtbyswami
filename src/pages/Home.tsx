@@ -211,10 +211,10 @@ export default function Home() {
         <SiteHeader />
 
         {/* Compact Above-the-Fold Hero */}
-        <section className="relative overflow-hidden px-5 sm:px-6 md:px-12 pt-5 sm:pt-6 md:pt-8 pb-6 sm:pb-7 md:pb-9 bg-gradient-to-br from-m3-surface-variant/65 via-white/40 to-m3-primary-container/25 border-b border-white/70">
+        <section className="relative overflow-hidden px-5 sm:px-6 md:px-12 pt-5 sm:pt-6 md:pt-8 pb-6 sm:pb-7 md:pb-9 bg-gradient-to-br from-m3-surface-variant/80 via-white/60 to-m3-tertiary-container/25 border-b border-white/75">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-[0.3] pointer-events-none"
+            className="absolute inset-0 opacity-[0.26] pointer-events-none"
             style={{
               backgroundImage:
                 "radial-gradient(var(--color-m3-outline) 1px, transparent 1px)",
@@ -225,7 +225,7 @@ export default function Home() {
           />
           <div
             aria-hidden="true"
-            className="absolute -top-24 -left-20 w-72 h-72 bg-m3-primary/10 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-24 -left-20 w-72 h-72 bg-m3-primary/8 rounded-full blur-3xl pointer-events-none"
           />
           <motion.div
             aria-hidden="true"
@@ -611,7 +611,7 @@ export default function Home() {
         {/* 04 — Current Advisory & Cross-Functional Depth (Tightened) */}
         <section
           id="current-engagement"
-          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-10 md:py-13 bg-gradient-to-br from-m3-surface-variant/65 via-m3-primary-container/20 to-m3-tertiary-container/25 border-b border-white/70"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-10 md:py-13 bg-gradient-to-br from-m3-surface-variant/85 via-m3-secondary-container/45 to-m3-primary-container/18 border-b border-white/75"
         >
           <div className="max-w-6xl mx-auto">
             {/* Live engagement */}

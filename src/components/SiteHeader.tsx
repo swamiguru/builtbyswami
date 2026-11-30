@@ -17,9 +17,9 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { label: "Consulting", to: "/#offers" },
-  { label: "Builds", to: "/builds" },
-  { label: "Notes", to: "/notes" },
   { label: "The Work", to: "/about" },
+  { label: "Notes", to: "/notes" },
+  { label: "Builds", to: "/builds" },
 ];
 
 export default function SiteHeader() {
@@ -86,8 +86,8 @@ export default function SiteHeader() {
         transition={{ duration: shouldReduceMotion ? 0.05 : 0.2, ease: [0.16, 1, 0.3, 1] }}
         style={{
           boxShadow: scrolled
-            ? "inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 12px 32px -14px rgba(16, 48, 34, 0.16), 0 1px 0 rgba(27, 94, 67, 0.08)"
-            : "inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 1px 0 rgba(27, 94, 67, 0.06)",
+            ? "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px -14px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(15, 23, 42, 0.07)"
+            : "inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 1px 0 rgba(15, 23, 42, 0.06)",
         }}
       >
         <div className="h-[64px] md:h-[74px] flex items-center justify-between px-5 sm:px-6 md:px-10">
