@@ -426,8 +426,8 @@ export default function WorkWithMe() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-m3-surface md:p-8 selection:bg-m3-primary selection:text-m3-on-primary">
-      <div className="max-w-[1100px] mx-auto min-h-[90vh] flex flex-col relative bg-m3-surface-variant shadow-xl rounded-m3-xl md:rounded-[32px] border border-m3-outline/10">
+    <div className="min-h-screen md:p-8 selection:bg-m3-primary selection:text-m3-on-primary">
+      <div className="max-w-[1100px] mx-auto min-h-[90vh] flex flex-col relative liquid-glass-shell rounded-m3-xl md:rounded-[32px]">
         <SiteHeader />
 
         {/* Hero */}

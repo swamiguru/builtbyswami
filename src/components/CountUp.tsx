@@ -1,25 +1,15 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- *
- * Animates a number from 0 to its target once it scrolls into view — used
- * on the homepage credential band and the About impact grid, the two spots
- * where a bare stat ("$20M+", "30%+") is the whole point of the section.
- *
- * Reduced-motion and no-JS both degrade to the same thing: the final value,
- * rendered immediately, because the number itself (not the count) is the
- * content the prerender step and any crawler needs to see.
  */
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion, animate } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 
 interface CountUpProps {
-  /** Target number to count to. */
   to: number;
   prefix?: string;
   suffix?: string;
-  decimals?: number;
   duration?: number;
   className?: string;
 }
@@ -28,33 +18,49 @@ export default function CountUp({
   to,
   prefix = "",
   suffix = "",
-  decimals = 0,
-  duration = 1.4,
-  className,
+  duration = 900,
+  className = "",
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, amount: "some" });
   const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(shouldReduceMotion ? to : 0);
+  const [value, setValue] = useState(shouldReduceMotion ? to : 0);
+
+  const decimals = Number.isInteger(to) ? 0 : (to.toString().split(".")[1]?.length ?? 1);
 
   useEffect(() => {
-    if (!isInView) return;
     if (shouldReduceMotion) {
-      setDisplay(to);
+      setValue(to);
       return;
     }
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(v),
-    });
-    return () => controls.stop();
+    if (!isInView) return;
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(to * eased);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setValue(to);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
   }, [isInView, to, duration, shouldReduceMotion]);
+
+  const formatted = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
 
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {display.toFixed(decimals)}
+      {formatted}
       {suffix}
     </span>
   );

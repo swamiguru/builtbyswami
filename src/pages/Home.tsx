@@ -3,185 +3,218 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useAnimate, useInView, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight,
+  ArrowDown,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
-  Sparkles,
-  Clock,
-  Hammer,
-  Globe,
-  Server,
-  ScanSearch,
+  Check,
   Code2,
-  Terminal,
   Cpu,
+  Globe,
+  Mail,
+  ScanSearch,
+  Server,
+  Sparkles,
+  Terminal,
+  X,
 } from "lucide-react";
 import { trackCta } from "../lib/analytics";
 import { getLatestNotes, formatNoteDate } from "../data/notes";
-import { BUILDS } from "../data/builds";
+import {
+  CAL_LINK,
+  CASE_STUDY_STATS,
+  CASE_STUDY_URL,
+  CONTACT_EMAIL,
+  CURRENT_ADVISORY_SCOPE,
+  GOOD_FIT,
+  NOT_A_FIT,
+  REPLATFORM_CASE_STUDY_URL,
+  TEAM_FUNCTIONS,
+} from "../data/consulting";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import Reveal from "../components/Reveal";
 import CountUp from "../components/CountUp";
 import TiltCard from "../components/TiltCard";
+import ConsultingOffersExplorer from "../components/ConsultingOffersExplorer";
+import HomeTestimonials from "../components/HomeTestimonials";
 import { usePageSeo } from "../hooks/usePageSeo";
 
-/** Screenshot for the Builds teaser, keyed by exact build name. Only the
- *  three with a usable phone-frame shot on hand get one — the rest keep the
- *  plain card rather than show a placeholder. */
-const BUILD_SHOT: Record<string, string> = {
-  "Long Press": "/builds/longpress.webp",
-  "Free Word Tool": "/builds/freewordtool.webp",
-  "अड्डा — Adda": "/builds/adda.webp",
-  "Task management engine": "/builds/taskmanager.webp",
-};
-
-/** Vignette + grain + cursor-spotlight + sparkles stack shared by the
- * standard "Today's Five" rail cards and the featured hero card, so the two
- * treatments can't drift out of sync. Positions are tuned to the icon tile
- * icons.py always draws in the same corner of the 1080×1080 card art. Must
- * render inside a `relative overflow-hidden` (and, for the spotlight, a
- * `group`) ancestor that owns the --x/--y mousemove vars. */
-function CardArtOverlay() {
-  return (
-    <>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "radial-gradient(130% 130% at 50% 35%, transparent 45%, rgba(0,0,0,.5) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.15] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          backgroundSize: "140px 140px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.35), transparent 60%)",
-          mixBlendMode: "overlay",
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="absolute text-cyan-400 text-[13px] leading-none pointer-events-none animate-[sparkle-twinkle_2.6s_ease-in-out_infinite] motion-reduce:animate-none motion-reduce:opacity-60"
-        style={{ left: "62%", top: "60%" }}
-      >
-        ✦
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute text-white text-[9px] leading-none pointer-events-none animate-[sparkle-twinkle_2.6s_ease-in-out_infinite] [animation-delay:0.9s] motion-reduce:animate-none motion-reduce:opacity-60"
-        style={{ left: "91%", top: "73%" }}
-      >
-        ✦
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute text-cyan-400 text-[8px] leading-none pointer-events-none animate-[sparkle-twinkle_2.6s_ease-in-out_infinite] [animation-delay:1.7s] motion-reduce:animate-none motion-reduce:opacity-60"
-        style={{ left: "73%", top: "92%" }}
-      >
-        ✦
-      </span>
-    </>
-  );
-}
-
-/** Hero credential. Kept as data so the lg card and the small-screen strip
- *  can't drift apart — they're the same three facts twice. */
 const HOUSES = ["Condé Nast", "Newsweek", "Metro World News"];
-const TITLES = ["Vogue", "GQ", "Wired", "Condé Nast Traveller", "Architectural Digest", "Vanity Fair", "Glamour", "Allure", "Pitchfork"];
+const TITLES = [
+  "Vogue",
+  "GQ",
+  "Wired",
+  "Condé Nast Traveller",
+  "Architectural Digest",
+  "Vanity Fair",
+  "Glamour",
+  "Allure",
+  "Pitchfork",
+];
 const METRICS: { to: number; prefix?: string; suffix?: string; label: string }[] = [
   { to: 20, label: "brand launches" },
   { to: 5, label: "continents since 2015" },
   { to: 20, prefix: "$", suffix: "M", label: "peak year" },
 ];
 
-/** Compressed one-line summaries of the five fixed-scope offers on
- *  /work-with-me. Kept as data, separate from that page's fuller SERVICES
- *  array, because the homepage needs a shorter blurb per offer — but the
- *  name, shape and terms must stay identical to avoid the two pages
- *  disagreeing with each other. The first entry is the audit, the
- *  "start here" offer, and renders as a full-width row above the other four. */
-const CONSULTING_OFFERS: {
+const HERO_CAPABILITIES: {
+  id: string;
+  label: string;
+  timing: string;
   icon: typeof Globe;
-  name: string;
-  meta: string;
-  blurb: string;
-  /** Featured (audit) card only: the areas it covers and what comes back,
-   *  shown in a second column so the wide card isn't one short line. */
-  covers?: string[];
-  gets?: string[];
 }[] = [
-  {
-    icon: ScanSearch,
-    name: "Publisher Site Health Audit",
-    meta: "1–2 weeks · fixed scope",
-    blurb: "A written audit of how your site is actually found, measured and structured, not a crawler export. You get a ranked list of what to fix first, who owns it and how much effort each fix takes, so your team can start on Monday.",
-    covers: ["Search & indexing", "Search Console", "GA4 & tagging", "Site structure"],
-    gets: ["Ranked findings", "90-day fix plan", "45-minute readout"],
-  },
-  {
-    icon: Globe,
-    name: "Market Launch & Expansion Readiness",
-    meta: "2–3 weeks · fixed scope",
-    blurb: "A go-to-market plan for a new region, with the platform, content and commercial decisions already made.",
-  },
-  {
-    icon: Server,
-    name: "Platform & CMS Migration Readiness",
-    meta: "2–3 weeks · fixed scope",
-    blurb: "The replatform plan that protects your traffic and revenue through the cutover.",
-  },
-  {
-    icon: Sparkles,
-    name: "AI Workflow & Product Operations",
-    meta: "2–3 weeks · fixed scope",
-    blurb: "Real automation with guardrails, for a content or product workflow that hasn't caught up with AI.",
-  },
-  {
-    icon: Hammer,
-    name: "Build Sprint",
-    meta: "2–3 weeks · fixed scope",
-    blurb: "A working prototype in your hands, not a slide deck.",
-  },
+  { id: "site-health-audit", label: "Site Health Audits", timing: "1–2 wks", icon: ScanSearch },
+  { id: "market-launch", label: "Market Launches", timing: "2–3 wks", icon: Globe },
+  { id: "cms-migration", label: "CMS Migrations", timing: "2–3 wks", icon: Server },
+  { id: "ai-workflows", label: "AI Workflows", timing: "2–3 wks", icon: Sparkles },
 ];
 
+function parseMetric(raw: string): { prefix: string; to: number; suffix: string } | null {
+  const m = raw.match(/^(\$|~)?(\d+(?:\.\d+)?)([%+]|[A-Z]\+?)?$/);
+  if (!m) return null;
+  const [, prefix = "", num, suffix = ""] = m;
+  const to = parseFloat(num);
+  if (to < 2) return null;
+  return { prefix, to, suffix };
+}
+
+function StatValue({ value, className }: { value: string; className?: string }) {
+  const parsed = parseMetric(value);
+  if (!parsed) return <span className={className}>{value}</span>;
+  return (
+    <CountUp
+      to={parsed.to}
+      prefix={parsed.prefix}
+      suffix={parsed.suffix}
+      className={`${className ?? ""} tabular-nums`}
+    />
+  );
+}
+
 export default function Home() {
-  // Six is the ceiling; the section header links to /builds for the rest.
-  const homeBuilds = BUILDS.slice(0, 6);
   const shouldReduceMotion = useReducedMotion();
+  const [selectedOfferId, setSelectedOfferId] = useState<string>("site-health-audit");
+  const [offerSelectionTrigger, setOfferSelectionTrigger] = useState(0);
+  const [heroWorkWithMeScope, animateHeroWorkWithMe] = useAnimate();
+  const hasNudgedHeroRef = useRef(false);
+  const bottomBookingRef = useRef<HTMLElement>(null);
+  const isBottomBookingInView = useInView(bottomBookingRef, { amount: 0.35 });
+  const [workWithMeScope, animateWorkWithMe] = useAnimate();
+  const hasNudgedBottomRef = useRef(false);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const triggerHeroNudge = (delay: number) => {
+      if (hasNudgedHeroRef.current || !heroWorkWithMeScope.current) return;
+      hasNudgedHeroRef.current = true;
+      void animateHeroWorkWithMe(
+        heroWorkWithMeScope.current,
+        {
+          y: [0, -6, 0, -3, 0],
+          rotate: [0, -1.6, 1.6, -0.8, 0],
+          scale: [1, 1.035, 1, 1.015, 1],
+        },
+        {
+          duration: 0.7,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        }
+      );
+    };
+
+    triggerHeroNudge(1.05);
+
+    const checkScrollTop = () => {
+      if (window.scrollY > 360) {
+        hasNudgedHeroRef.current = false;
+      } else if (window.scrollY <= 80) {
+        triggerHeroNudge(0.25);
+      }
+    };
+
+    window.addEventListener("scroll", checkScrollTop, { passive: true });
+    return () => window.removeEventListener("scroll", checkScrollTop);
+  }, [shouldReduceMotion, animateHeroWorkWithMe, heroWorkWithMeScope]);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    const triggerNudge = () => {
+      if (hasNudgedBottomRef.current || !workWithMeScope.current) return;
+      hasNudgedBottomRef.current = true;
+      void animateWorkWithMe(
+        workWithMeScope.current,
+        {
+          y: [0, -6, 0, -3, 0],
+          rotate: [0, -1.6, 1.6, -0.8, 0],
+          scale: [1, 1.035, 1, 1.015, 1],
+        },
+        {
+          duration: 0.7,
+          delay: 0.25,
+          ease: [0.22, 1, 0.36, 1],
+        }
+      );
+    };
+
+    const checkBookingScroll = () => {
+      const distanceFromBottom =
+        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      const bookingRect = bottomBookingRef.current?.getBoundingClientRect();
+      const isFarAboveBooking = bookingRect ? bookingRect.top > window.innerHeight + 160 : false;
+
+      if (distanceFromBottom <= 120) {
+        triggerNudge();
+      } else if (!isBottomBookingInView && isFarAboveBooking) {
+        hasNudgedBottomRef.current = false;
+      }
+    };
+
+    if (isBottomBookingInView) {
+      triggerNudge();
+    } else {
+      checkBookingScroll();
+    }
+
+    window.addEventListener("scroll", checkBookingScroll, { passive: true });
+    return () => window.removeEventListener("scroll", checkBookingScroll);
+  }, [isBottomBookingInView, shouldReduceMotion, animateWorkWithMe, workWithMeScope]);
 
   usePageSeo("home");
 
-  return (
-    <div className="min-h-screen bg-m3-surface md:p-8 selection:bg-m3-primary selection:text-m3-on-primary">
-      <div className="max-w-[1100px] mx-auto min-h-[90vh] flex flex-col relative bg-m3-surface-variant shadow-xl rounded-m3-xl md:rounded-[32px] border border-m3-outline/10">
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
-        {/* 01 — Nav */}
+  const jumpToOffer = (offerId: string) => {
+    setSelectedOfferId(offerId);
+    setOfferSelectionTrigger((n) => n + 1);
+    trackCta(
+      offerId === "site-health-audit"
+        ? "consulting_book_audit"
+        : "home_consulting_see_all",
+      `hero_pillar_${offerId}`
+    );
+    scrollToSection("offers");
+  };
+
+  return (
+    <div className="min-h-screen md:py-5 md:px-8 selection:bg-m3-primary selection:text-m3-on-primary">
+      <div className="max-w-[1100px] mx-auto min-h-[90vh] flex flex-col relative liquid-glass-shell rounded-m3-xl md:rounded-[32px] overflow-x-clip">
         <SiteHeader />
 
-        {/* 01b — Router hero.
-            The page used to open straight onto a story headline, which left a
-            first-time visitor with no idea whose site this was. This states the
-            positioning once and then forks: readers go down into the daily,
-            everyone else goes sideways into the consulting page. Deliberately
-            short — it frames the page, it doesn't compete with it. */}
-        <section className="relative overflow-hidden px-6 md:px-14 pt-6 sm:pt-8 md:pt-14 pb-8 md:pb-14 bg-m3-surface-variant border-b border-m3-outline/10">
+        {/* Compact Above-the-Fold Hero */}
+        <section className="relative overflow-hidden px-5 sm:px-6 md:px-12 pt-5 sm:pt-6 md:pt-8 pb-6 sm:pb-7 md:pb-9 bg-gradient-to-br from-m3-surface-variant/65 via-white/40 to-m3-primary-container/25 border-b border-white/70">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-[0.35] pointer-events-none"
+            className="absolute inset-0 opacity-[0.3] pointer-events-none"
             style={{
               backgroundImage:
                 "radial-gradient(var(--color-m3-outline) 1px, transparent 1px)",
@@ -192,128 +225,157 @@ export default function Home() {
           />
           <div
             aria-hidden="true"
-            className="absolute -top-24 -left-20 w-80 h-80 bg-m3-primary/10 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-24 -left-20 w-72 h-72 bg-m3-primary/10 rounded-full blur-3xl pointer-events-none"
           />
           <motion.div
             aria-hidden="true"
-            className="hidden md:block absolute -bottom-20 -right-10 w-72 h-72 bg-m3-tertiary/10 rounded-full blur-3xl pointer-events-none"
+            className="hidden md:block absolute -bottom-20 -right-10 w-64 h-64 bg-m3-tertiary/10 rounded-full blur-3xl pointer-events-none"
             animate={shouldReduceMotion ? undefined : { x: [0, -24, 0], y: [0, 18, 0] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
           />
-          {/* Two-column at md+: copy on the left, a large framed portrait on
-              the right — order-first/order-last flips that to photo-above-copy
-              on mobile. The portrait is deliberately small on mobile (a
-              thumbnail, not a hero image) so the CTAs still land above the
-              fold; it only grows into the big framed photo at md+, where
-              there's room. Headline is a mixed-weight serif line — bold on
-              every named title, regular on the connective text — which
-              reads clearly even at a small size, so the font can shrink on
-              mobile without the credential list turning to mush. */}
-          <div className="relative z-10 grid md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_380px] gap-4 sm:gap-6 md:gap-12 lg:gap-16 md:items-center">
-            <div className="order-2 md:order-1 min-w-0 max-w-3xl">
-              <div className="flex items-center gap-3 mb-3">
+
+          <div className="relative z-10 grid md:grid-cols-[1fr_270px] lg:grid-cols-[1fr_310px] gap-4 sm:gap-5 md:gap-9 lg:gap-12 md:items-center">
+            <div className="order-2 md:order-1 min-w-0">
+              {/* Single-row top status + terminal badges */}
+              <div className="flex flex-wrap items-center gap-2 mb-3.5 md:mb-4">
                 <img
                   src="/swami-guru-desk.webp"
                   alt="Swami Guru"
-                  className="md:hidden w-11 h-11 rounded-2xl object-cover border border-m3-outline/15 shrink-0 bg-m3-on-surface"
+                  className="md:hidden w-10 h-10 rounded-2xl object-cover border border-white/80 shadow-xs shrink-0 bg-m3-on-surface"
                 />
-                <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-m3-on-surface-variant bg-m3-surface border border-m3-outline/15 rounded-m3-full px-3 py-1.5">
+                <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-m3-on-surface-variant liquid-glass-pill rounded-m3-full px-3 py-1.5 whitespace-nowrap">
                   <span className="relative flex w-1.5 h-1.5">
                     <span className="absolute inset-0 rounded-full bg-m3-primary animate-ping motion-reduce:hidden opacity-75" />
                     <span className="relative w-1.5 h-1.5 rounded-full bg-m3-primary" />
                   </span>
                   Taking new engagements
                 </span>
+
+                <div className="inline-flex items-center gap-2 liquid-glass-dark rounded-lg pl-2.5 pr-3 py-1.5 shadow-sm border border-white/15 whitespace-nowrap">
+                  <span className="flex gap-1" aria-hidden="true">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f57]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
+                  </span>
+                  <span className="font-mono text-[10px] sm:text-[11px] tracking-wider font-medium text-m3-primary-container flex items-center">
+                    build &rarr; ship &rarr; repeat
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-[2px] h-[11px] bg-m3-primary-container ml-1 translate-y-px animate-[blink_1.1s_steps(1)_infinite] motion-reduce:hidden"
+                    />
+                  </span>
+                </div>
               </div>
-              <div className="inline-flex items-center gap-2 bg-m3-on-surface rounded-lg pl-2.5 pr-3 py-1.5 mb-3 shadow-sm">
-                <span className="flex gap-1" aria-hidden="true">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f57]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
-                </span>
-                <span className="font-mono text-[10px] sm:text-[11px] md:text-xs tracking-wider font-medium text-m3-primary-container flex items-center">
-                  build &rarr; ship &rarr; repeat
-                  <span
-                    aria-hidden="true"
-                    className="inline-block w-[2px] h-[11px] md:h-[13px] bg-m3-primary-container ml-1 translate-y-px animate-[blink_1.1s_steps(1)_infinite] motion-reduce:hidden"
-                  />
-                </span>
-              </div>
+
               <motion.h1
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="serif text-xl sm:text-2xl md:text-[2.5rem] lg:text-[2.75rem] font-normal tracking-tight text-m3-on-surface leading-[1.2] md:leading-[1.15] mb-3 md:mb-5"
+                transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="serif text-[1.45rem] sm:text-[1.7rem] md:text-[2.1rem] lg:text-[2.32rem] font-normal tracking-tight text-m3-on-surface leading-[1.16] md:leading-[1.14] mb-2.5 md:mb-3 text-balance"
               >
-                I help <strong className="font-bold">publishers</strong> grow
-                &mdash; and design, build, and ship my own products{" "}
-                <strong className="font-bold">in public</strong>.
+                Product leadership for{" "}
+                <strong className="font-bold">publishers</strong> making
+                high-stakes platform moves &mdash; without losing traffic or
+                revenue.
               </motion.h1>
+
               <motion.p
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="text-sm sm:text-base md:text-xl text-m3-on-surface font-medium leading-relaxed mb-4 md:mb-7 max-w-2xl"
+                transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="text-[13.5px] sm:text-[15px] md:text-base text-m3-on-surface-variant font-medium leading-relaxed mb-3.5 md:mb-4 max-w-2xl"
               >
-                Product consulting for publishers &mdash; site audits, unlock
-                revenue opportunities, boost audience engagement, launch
-                brands into new markets, CMS migrations, AI workflows for
-                newsrooms.
-                <br className="hidden sm:block" /> Plus the daily tech news
-                over at{" "}
-                <a
-                  href="https://longpress.news"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-m3-primary font-bold hover:underline underline-offset-4"
-                >
-                  longpress.news
-                </a>
-                .
+                Fixed-scope engagements and fractional leadership for editorial
+                and content-driven teams.
               </motion.p>
-              <p className="text-xs text-m3-on-surface-variant/70 italic mb-4 md:mb-6">
-                Currently advising The New Times (Rwanda) on search, audience, analytics and editorial strategy.
+
+              {/* Compact 4-pillar interactive capability strip */}
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3.5 md:mb-4"
+              >
+                {HERO_CAPABILITIES.map(({ id, label, timing, icon: Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => jumpToOffer(id)}
+                    className="group text-left rounded-[16px] liquid-glass-card px-3 py-2.5 hover:ring-1 hover:ring-m3-primary/35 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-m3-primary"
+                  >
+                    <div className="flex items-center justify-between gap-1.5 mb-1">
+                      <Icon className="w-3.5 h-3.5 text-m3-primary shrink-0" strokeWidth={2.25} />
+                      <span className="font-mono text-[10px] font-medium text-m3-on-surface-variant/85 tabular-nums whitespace-nowrap">
+                        {timing}
+                      </span>
+                    </div>
+                    <div className="font-display text-[12px] sm:text-[12.5px] font-bold text-m3-on-surface group-hover:text-m3-primary transition-colors leading-tight">
+                      {label}
+                    </div>
+                  </button>
+                ))}
+              </motion.div>
+
+              <p className="text-xs sm:text-[13px] text-m3-on-surface-variant font-medium mb-4 md:mb-5 leading-snug">
+                Currently advising{" "}
+                <strong className="font-semibold text-m3-on-surface">
+                  The New Times (Rwanda)
+                </strong>{" "}
+                on search, audience, analytics &amp; editorial strategy.{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackCta("current_engagement", "home_hero");
+                    scrollToSection("current-engagement");
+                  }}
+                  className="inline-flex items-center gap-0.5 font-bold text-m3-primary hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                >
+                  View scope <ArrowDown className="w-3 h-3" />
+                </button>
               </p>
 
               <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap min-[360px]:flex-nowrap items-center gap-2 sm:gap-3">
-              <a
-                href="https://longpress.news"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackCta("hero_read_daily", "home_hero")}
-                className="inline-flex items-center justify-center gap-2 min-[360px]:flex-1 sm:flex-none bg-m3-primary text-m3-on-primary font-display font-bold px-4 sm:px-6 py-2.5 sm:py-3 rounded-m3-full hover:m3-elevation-1-shadow active:scale-95 transition-all text-[13px] sm:text-sm tracking-wide whitespace-nowrap shadow-xs cursor-pointer"
+                transition={{ duration: shouldReduceMotion ? 0 : 0.48, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-wrap min-[360px]:flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3"
               >
-                Read today&rsquo;s five <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <Link
-                to="/work-with-me"
-                onClick={() => trackCta("hero_work_with_me", "home_hero")}
-                className="inline-flex items-center justify-center gap-2 min-[360px]:flex-1 sm:flex-none bg-m3-surface text-m3-on-surface border border-m3-outline/20 font-display font-bold px-4 sm:px-6 py-2.5 sm:py-3 rounded-m3-full hover:border-m3-primary/40 hover:text-m3-primary active:scale-95 transition-all text-[13px] sm:text-sm tracking-wide whitespace-nowrap"
-              >
-                Work with me <ArrowUpRight className="w-4 h-4" />
-              </Link>
+                <motion.div ref={heroWorkWithMeScope} className="inline-flex will-change-transform">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackCta("hero_work_with_me", "home_hero");
+                      scrollToSection("book");
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] liquid-glass-primary text-m3-on-primary font-display font-bold px-4 sm:px-6 py-2.5 rounded-m3-full hover:m3-elevation-1-shadow active:scale-95 transition-all text-[13px] sm:text-sm tracking-wide whitespace-nowrap cursor-pointer"
+                  >
+                    Work with me <ArrowRight className="w-4 h-4" />
+                  </button>
+                </motion.div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackCta("home_consulting_see_all", "home_hero");
+                    scrollToSection("offers");
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-m3-full liquid-glass-pill font-display font-bold text-[13px] sm:text-sm text-m3-on-surface hover:text-m3-primary transition-all active:scale-95 whitespace-nowrap cursor-pointer"
+                >
+                  Explore engagements <ArrowDown className="w-4 h-4" />
+                </button>
               </motion.div>
             </div>
 
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="hidden md:block relative order-2 w-full"
             >
-              {/* Floating tech-stack chips. Gentle independent float per
-                  chip (different duration/delay) so they don't move in
-                  lockstep — reads as ambient, not a marquee. Purely
-                  decorative, so aria-hidden; disabled under
-                  prefers-reduced-motion like the rest of the hero. */}
               <motion.div
                 aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute -top-4 -right-5 z-10 bg-m3-surface/95 backdrop-blur border border-m3-outline/15 rounded-m3-full px-3 py-1.5 shadow-md font-mono text-[11px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, -7, 0] }}
+                className="hidden lg:flex items-center gap-1.5 absolute -top-3.5 -right-4 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
+                animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Code2 className="w-3.5 h-3.5 text-m3-primary" />
@@ -321,8 +383,8 @@ export default function Home() {
               </motion.div>
               <motion.div
                 aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute top-1/3 -left-6 z-10 bg-m3-surface/95 backdrop-blur border border-m3-outline/15 rounded-m3-full px-3 py-1.5 shadow-md font-mono text-[11px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
+                className="hidden lg:flex items-center gap-1.5 absolute top-1/3 -left-5 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
+                animate={shouldReduceMotion ? undefined : { y: [0, 7, 0] }}
                 transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
               >
                 <Cpu className="w-3.5 h-3.5 text-m3-primary" />
@@ -330,8 +392,8 @@ export default function Home() {
               </motion.div>
               <motion.div
                 aria-hidden="true"
-                className="hidden lg:flex items-center gap-1.5 absolute -bottom-4 right-6 z-10 bg-m3-surface/95 backdrop-blur border border-m3-outline/15 rounded-m3-full px-3 py-1.5 shadow-md font-mono text-[11px] font-medium text-m3-on-surface"
-                animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
+                className="hidden lg:flex items-center gap-1.5 absolute -bottom-3.5 right-4 z-10 liquid-glass-pill rounded-m3-full px-3 py-1.5 font-mono text-[10.5px] font-medium text-m3-on-surface"
+                animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
                 transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
               >
                 <Terminal className="w-3.5 h-3.5 text-m3-primary" />
@@ -340,30 +402,26 @@ export default function Home() {
 
               <TiltCard
                 max={4}
-                className="relative aspect-[4/5] rounded-[32px] md:rounded-[40px] overflow-hidden border border-m3-outline/10 shadow-xl bg-m3-on-surface animate-[pulse-glow_4s_ease-in-out_infinite] motion-reduce:animate-none"
+                className="relative aspect-[4/4.2] rounded-[28px] md:rounded-[34px] overflow-hidden border border-white/60 shadow-2xl bg-m3-on-surface ring-1 ring-m3-primary/10 animate-[pulse-glow_4s_ease-in-out_infinite] motion-reduce:animate-none"
               >
                 <img
                   src="/swami-guru-desk.webp"
                   alt="Swami Guru at his desk"
                   loading="eager"
-                  className="w-full h-full object-cover grayscale contrast-110"
+                  className="w-full h-full object-cover object-top grayscale contrast-110"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-m3-primary mix-blend-color opacity-25 pointer-events-none"
+                  className="absolute inset-0 bg-m3-primary mix-blend-color opacity-20 pointer-events-none"
                 />
-                {/* Editor/terminal window chrome — traffic-light dots +
-                    a mono "file name" label, so the frame itself reads as
-                    a piece of software, not just a photo in a rounded
-                    box. Purely decorative. */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-0 flex items-center gap-2 px-4 py-2.5 bg-black/30 backdrop-blur-sm pointer-events-none"
+                  className="absolute top-0 inset-x-0 flex items-center gap-2 px-3.5 py-2 bg-black/35 backdrop-blur-xl border-b border-white/15 pointer-events-none"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
                   <span className="w-2 h-2 rounded-full bg-[#febc2e]" />
                   <span className="w-2 h-2 rounded-full bg-[#28c840]" />
-                  <span className="font-mono text-[10px] text-white/70 ml-1.5 tracking-wide">
+                  <span className="font-mono text-[10px] text-white/80 ml-1 tracking-wide">
                     swami.webp &mdash; online
                   </span>
                 </div>
@@ -372,327 +430,469 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Full-width credential band. Same three facts that used to be
-            split across a desktop-only card and a mobile-only strip — now
-            one component, one source of truth, visible at every width.
-            Inverted (on-surface/surface) on purpose: it needs to read as a
-            distinct "trust bar" register, not a continuation of the hero
-            above or the offers below. */}
-        <section className="bg-m3-on-surface text-m3-surface px-6 md:px-14 py-6 md:py-7 border-b border-m3-outline/10">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
-            <div className="flex flex-wrap gap-x-8 gap-y-3 shrink-0">
+        {/* Credential Trust Bar */}
+        <section className="liquid-glass-dark text-m3-surface px-5 sm:px-6 md:px-12 py-4 sm:py-5 md:py-5.5 border-b border-white/10">
+          <Reveal y={14} className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center gap-4 md:gap-9">
+            <div className="flex flex-wrap gap-x-6 sm:gap-x-7 gap-y-2 shrink-0">
               {METRICS.map((m) => (
-                <div key={m.label} className="flex items-baseline gap-2.5">
+                <div key={m.label} className="flex items-baseline gap-2">
                   <CountUp
                     to={m.to}
                     prefix={m.prefix}
                     suffix={m.suffix}
-                    className="display text-xl md:text-2xl font-extrabold tracking-tight text-m3-primary-container leading-none tabular-nums"
+                    className="display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-m3-primary-container leading-none tabular-nums"
                   />
-                  <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-wider opacity-80">
+                  <span className="text-[11px] font-semibold tracking-wide text-m3-surface/85">
                     {m.label}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="hidden md:block w-px h-8 bg-m3-surface/15 shrink-0" />
+            <div className="hidden md:block w-px h-8 bg-white/15 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] opacity-60 mb-1">
-                Product leadership at
+              <p className="text-[11px] font-semibold tracking-wide text-m3-surface/75 mb-0.5">
+                11 years of product leadership at
               </p>
-              <p className="font-display font-bold text-sm md:text-base leading-snug">
+              <p className="font-display font-bold text-sm md:text-[15px] leading-snug text-white">
                 {HOUSES.join(" · ")}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed opacity-70">{TITLES.join(" · ")}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-m3-surface/82">
+                {TITLES.join(" · ")}
+              </p>
             </div>
+          </Reveal>
+        </section>
+
+        {/* 01 — What I Offer (Interactive Master-Detail on Desktop, Accordion on Mobile) */}
+        <section
+          id="offers"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-12 md:py-16 bg-gradient-to-b from-white/50 via-m3-surface/65 to-m3-surface-variant/35 border-b border-white/70"
+        >
+          <div className="max-w-6xl mx-auto">
+            <Reveal y={18} className="max-w-3xl mb-8 md:mb-10">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary mb-2">
+                <span className="font-mono tabular-nums opacity-70">01</span>
+                <span aria-hidden="true">·</span>
+                <span>What I offer</span>
+              </div>
+              <h2 className="serif text-2xl sm:text-3xl md:text-[2.15rem] font-medium tracking-tight text-m3-on-surface leading-[1.15] text-balance">
+                Five fixed-scope engagements &mdash; each ends with something your
+                team can act on.
+              </h2>
+              <p className="mt-3 text-sm md:text-[15px] font-medium text-m3-on-surface-variant leading-relaxed">
+                Quoted at a fixed price once I understand what you&apos;re dealing
+                with. Select any engagement to inspect what&apos;s inside, what you
+                walk away with, and where I&apos;ve done it before. Not sure where to
+                begin? Start with the audit.
+              </p>
+            </Reveal>
+
+            <ConsultingOffersExplorer
+              ctaSource="home_offers"
+              selectedOfferId={selectedOfferId}
+              selectionTrigger={offerSelectionTrigger}
+              onSelectOffer={setSelectedOfferId}
+            />
           </div>
         </section>
 
-        {/* What I do for clients. Consulting is the priority now, not the
-            newsletter — this used to be a single link at the bottom of the
-            hero copy. Same surface-variant family as the hero (they're one
-            "about the business" zone); the accent bar further down is the
-            actual seam into the reader-facing feed. */}
-        <section className="px-6 md:px-14 py-10 md:py-14 bg-m3-surface-variant border-b border-m3-outline/10">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-mono text-[11px] font-bold text-m3-primary/50">01</span>
-                  <span className="font-display text-xs font-black uppercase tracking-[0.25em] text-m3-primary">
-                    what I do for clients
-                  </span>
-                </div>
-                <h2 className="display text-xl md:text-2xl font-extrabold tracking-tight text-m3-on-surface">
-                  Product consulting for publishers and content-driven teams
-                </h2>
+        {/* 02 — Proof: Flagship Case Study Band */}
+        <section
+          id="proof"
+          className="scroll-mt-24 relative overflow-hidden bg-grain liquid-glass-dark text-m3-surface px-5 sm:px-6 md:px-14 py-12 md:py-16 border-b border-white/10"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute -top-24 right-0 w-96 h-96 rounded-full bg-m3-primary/20 blur-3xl pointer-events-none"
+          />
+          <div className="relative z-10 max-w-6xl mx-auto">
+            <Reveal>
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary-container mb-2">
+                <span className="font-mono tabular-nums opacity-75">02</span>
+                <span aria-hidden="true">·</span>
+                <span>Proof of delivery</span>
               </div>
-              <Link
-                to="/work-with-me"
-                onClick={() => trackCta("home_consulting_see_all", "home_consulting")}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-m3-primary hover:underline underline-offset-4 shrink-0"
-              >
-                See all engagements <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CONSULTING_OFFERS.map(({ icon: Icon, name, meta, blurb, covers, gets }, i) => (
-              <Reveal key={name} index={i} className={i === 0 ? "sm:col-span-2 lg:col-span-4" : ""}>
-                <TiltCard max={3} className={`relative overflow-hidden bg-m3-surface rounded-[24px] border border-m3-outline/5 p-5 flex flex-col h-full hover:border-m3-primary/30 hover:shadow-xl transition-all`}>
-                  <span className="absolute top-3 right-4 font-mono text-[26px] font-bold text-m3-outline/10 tabular-nums leading-none select-none">
-                    {String(i + 1).padStart(2, "0")}
+              <h2 className="serif text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight leading-[1.12] max-w-3xl text-balance">
+                Launching global media brands into the Middle East
+              </h2>
+              <p className="mt-3 text-base md:text-lg font-semibold text-m3-primary-container leading-snug">
+                Five titles, three waves &mdash; and the last one shipped in half
+                the time.
+              </p>
+            </Reveal>
+
+            {/* Full-width quantified stat strip */}
+            <div className="mt-8 md:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-6 pb-8 md:pb-10 border-b border-white/12">
+              {CASE_STUDY_STATS.map(([value, label], i) => (
+                <Reveal key={label} index={i} className="flex flex-col gap-1.5">
+                  <StatValue
+                    value={value}
+                    className="display text-2xl sm:text-3xl font-extrabold tracking-tight text-m3-primary-container leading-none tabular-nums"
+                  />
+                  <span className="text-xs font-medium text-m3-surface/75 leading-snug">
+                    {label}
                   </span>
-                  <div className={covers ? "lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:items-center" : "flex flex-col"}>
-                    <div className="flex flex-col">
-                      <span className="w-10 h-10 rounded-[14px] bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center mb-3">
-                        <Icon className="w-5 h-5" strokeWidth={2.25} />
-                      </span>
-                      <h3 className={`font-display font-bold text-m3-on-surface leading-snug mb-1.5 ${covers ? "text-base md:text-lg" : "text-sm"}`}>
-                        {name}
-                      </h3>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-m3-on-surface-variant mb-2">
-                        {meta}
-                        {i === 0 && <span className="text-m3-primary"> · start here</span>}
-                      </p>
-                      <p className={`text-m3-on-surface-variant leading-relaxed ${covers ? "text-sm max-w-2xl" : "text-[13px]"}`}>{blurb}</p>
-                    </div>
-                    {covers && (
-                      <div className="mt-5 lg:mt-0 lg:pl-10 lg:border-l border-m3-outline/10">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-m3-on-surface-variant mb-3">
-                          What it covers
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {covers.map((c) => (
-                            <span
-                              key={c}
-                              className="text-[13px] font-bold text-m3-on-primary-container bg-m3-primary-container rounded-m3-full px-3 py-1.5"
-                            >
-                              {c}
-                            </span>
-                          ))}
-                        </div>
-                        {gets && (
-                          <p className="mt-4 text-[13px] text-m3-on-surface-variant leading-relaxed">
-                            <strong className="text-m3-on-surface font-bold">You get:</strong>{" "}
-                            {gets.map((g, gi) => (
-                              <span key={g} className="sm:whitespace-nowrap">
-                                {g}
-                                {gi < gets.length - 1 && " · "}
-                              </span>
-                            ))}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </TiltCard>
-              </Reveal>
+                </Reveal>
               ))}
             </div>
-            <div className="mt-8 flex justify-center">
+
+            {/* Two-column narrative split */}
+            <Reveal delay={0.08} y={18} className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-sm md:text-[15px] leading-relaxed">
+              <div className="flex flex-col gap-4 text-m3-surface/85 font-medium">
+                <p>
+                  I led the product side of Condé Nast&apos;s Middle East
+                  expansion &mdash; five flagship titles taken live in the GCC on
+                  group infrastructure across three waves and three years, with
+                  multi-currency subscriptions, regional ad-tech and affiliate
+                  commerce working from day one.
+                </p>
+                <p>
+                  The programme exceeded its $20M+ Year 1 revenue target and
+                  beat its audience benchmarks by 12%.
+                </p>
+              </div>
+              <div className="flex flex-col gap-4 text-m3-surface/85 font-medium">
+                <p>
+                  For the third wave I audited the earlier launches for
+                  friction, automated the repeatable work with LLM-driven
+                  guardrails, and rebuilt content placement using audience data
+                  from the previous launch &mdash; cutting time-to-market by 50%
+                  and lifting ad revenue per visit ~11%, with the same
+                  five-person delivery team.
+                </p>
+                <p className="text-m3-surface font-bold">
+                  Doing it once is a launch. Doing it three times, with the last
+                  one in half the time, is a playbook.
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Case study links */}
+            <Reveal delay={0.14} y={12} className="mt-7 pt-6 border-t border-white/12 flex flex-wrap items-center gap-x-8 gap-y-2">
+              {CASE_STUDY_URL && (
+                <Link
+                  to={CASE_STUDY_URL}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-m3-primary-container hover:underline underline-offset-4"
+                >
+                  Read the launches case study <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
               <Link
-                to="/work-with-me"
-                onClick={() => trackCta("home_consulting_work_with_me", "home_consulting")}
-                className="inline-flex items-center justify-center gap-2 bg-m3-primary text-m3-on-primary font-display font-bold px-6 py-3 rounded-m3-full hover:m3-elevation-1-shadow active:scale-95 transition-all text-sm tracking-wide shadow-xs cursor-pointer"
+                to={REPLATFORM_CASE_STUDY_URL}
+                className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-m3-primary-container hover:underline underline-offset-4"
               >
-                Work with me <ArrowUpRight className="w-4 h-4" />
+                Read the replatforming case study <ArrowRight className="w-4 h-4" />
               </Link>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 03 — Testimonials */}
+        <section
+          id="testimonials"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-12 md:py-16 bg-gradient-to-b from-white/50 via-m3-surface/65 to-m3-surface-variant/35 border-b border-white/70"
+        >
+          <div className="max-w-6xl mx-auto">
+            <Reveal y={18} className="max-w-3xl mb-8 md:mb-10">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary mb-2">
+                <span className="font-mono tabular-nums opacity-70">03</span>
+                <span aria-hidden="true">·</span>
+                <span>What people say</span>
+              </div>
+              <h2 className="serif text-2xl sm:text-3xl md:text-[2.15rem] font-medium tracking-tight text-m3-on-surface leading-[1.15] text-balance">
+                Direct words from executives and partners I&apos;ve shipped with
+              </h2>
+            </Reveal>
+
+            <HomeTestimonials />
+          </div>
+        </section>
+
+        {/* 04 — Current Advisory & Cross-Functional Depth (Tightened) */}
+        <section
+          id="current-engagement"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-10 md:py-13 bg-gradient-to-br from-m3-surface-variant/65 via-m3-primary-container/20 to-m3-tertiary-container/25 border-b border-white/70"
+        >
+          <div className="max-w-6xl mx-auto">
+            {/* Live engagement */}
+            <Reveal y={18} className="max-w-3xl">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary mb-1.5">
+                <span className="font-mono tabular-nums opacity-70">04</span>
+                <span aria-hidden="true">·</span>
+                <span>Current engagement</span>
+              </div>
+              <h2 className="serif text-2xl sm:text-3xl md:text-[2.05rem] font-medium tracking-tight text-m3-on-surface leading-[1.15] text-balance">
+                Advising The New Times, Rwanda
+              </h2>
+              <p className="mt-2.5 text-sm md:text-[15px] font-medium text-m3-on-surface-variant leading-relaxed">
+                A digital performance advisory covering search, audience,
+                analytics and editorial strategy. I provide direction,
+                specifications and training; implementation stays with their
+                development team.
+              </p>
+            </Reveal>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {CURRENT_ADVISORY_SCOPE.map(([title, items], i) => (
+                <Reveal
+                  key={title}
+                  index={i}
+                  className="rounded-[22px] liquid-glass-card p-4 sm:p-5 h-full"
+                >
+                  <h3 className="font-display text-[15px] font-bold text-m3-on-surface">
+                    {title}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5 text-[13.5px] font-medium text-m3-on-surface-variant leading-relaxed">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 w-1.5 h-1.5 rounded-full bg-m3-primary shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* Cross-functional surface */}
+            <div className="mt-9 pt-8 border-t border-m3-outline/15">
+              <Reveal y={18} className="max-w-3xl mb-5">
+                <h3 className="serif text-xl sm:text-[1.45rem] font-medium tracking-tight text-m3-on-surface leading-snug text-balance">
+                  The 16 teams every launch, audit, or migration actually runs through
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-m3-on-surface-variant font-medium">
+                  A site audit, a market launch or a replatform isn&apos;t a
+                  product-team problem. Getting it right means getting all of the
+                  functions below to agree and stay agreed, through the fixes or
+                  through cutover &mdash; not just shipping a roadmap.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.08} y={18} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-2.5">
+                {TEAM_FUNCTIONS.map(({ name, detail }) => (
+                  <div
+                    key={name}
+                    className="liquid-glass-card rounded-[16px] px-3 py-2.5 flex flex-col gap-0.5"
+                  >
+                    <span className="text-[12.5px] sm:text-[13px] font-bold text-m3-on-surface leading-snug">
+                      {name}
+                    </span>
+                    {detail && (
+                      <span className="text-[11px] font-medium text-m3-on-surface-variant leading-snug">
+                        {detail}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </Reveal>
+
+              <Reveal delay={0.12} y={14}>
+                <p className="mt-5 text-[13.5px] md:text-sm leading-relaxed text-m3-on-surface font-semibold max-w-3xl">
+                  I know this because I started on the other side of it. Five
+                  years running the service desk at Metro World News, supporting
+                  exactly these teams, before I moved into product at the same
+                  company. Eleven years in product since &mdash; the first five are
+                  why none of this is theoretical.
+                </p>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* 08 — Builds.
-            Follows the offers on purpose: a prospective client reads what I
-            do, then sees what I actually build. Notes come next, then the
-            closing fork ("the operator behind the builds"). The newsletter
-            block that used to sit here was removed while the list is
-            dormant; see git history to restore it. */}
-        <section className="px-6 md:px-14 py-12 md:py-16 bg-m3-surface border-t border-m3-outline/10">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-[12px] bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center shrink-0">
-                <Hammer className="w-4 h-4" />
-              </span>
-              <span className="flex items-baseline gap-2">
-                <span className="font-mono text-[11px] font-bold text-m3-on-surface-variant/40">02</span>
-                <span className="font-display text-[11px] md:text-sm font-black uppercase tracking-[0.3em] text-m3-on-surface">
-                  Builds
-                </span>
-              </span>
+        {/* 05 — Is This a Fit? */}
+        <section
+          id="fit"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-12 md:py-16 bg-gradient-to-b from-white/50 via-m3-surface/65 to-m3-surface-variant/35 border-b border-white/70"
+        >
+          <div className="max-w-6xl mx-auto">
+            <Reveal y={18} className="max-w-3xl mb-8">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary mb-2">
+                <span className="font-mono tabular-nums opacity-70">05</span>
+                <span aria-hidden="true">·</span>
+                <span>Is this a fit?</span>
+              </div>
+              <h2 className="serif text-2xl sm:text-3xl md:text-[2.15rem] font-medium tracking-tight text-m3-on-surface leading-[1.15] text-balance">
+                Where I&apos;m worth the call &mdash; and where you should hire
+                someone else.
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <Reveal
+                index={0}
+                className="liquid-glass-card rounded-[26px] p-6 md:p-8 flex flex-col"
+              >
+                <h3 className="flex items-center gap-2 font-display text-sm font-extrabold tracking-wide text-m3-primary mb-6">
+                  <Check className="w-4 h-4" strokeWidth={2.5} />
+                  Good fit
+                </h3>
+                <div className="flex flex-col gap-5">
+                  {GOOD_FIT.map(([lead, body]) => (
+                    <p
+                      key={lead}
+                      className="text-sm leading-relaxed text-m3-on-surface-variant font-medium"
+                    >
+                      <strong className="text-m3-on-surface font-bold">
+                        {lead}
+                      </strong>{" "}
+                      {body}
+                    </p>
+                  ))}
+                </div>
+              </Reveal>
+
+              <Reveal
+                index={1}
+                className="liquid-glass-tint rounded-[26px] p-6 md:p-8 flex flex-col"
+              >
+                <h3 className="flex items-center gap-2 font-display text-sm font-extrabold tracking-wide text-m3-on-surface-variant mb-6">
+                  <X className="w-4 h-4" strokeWidth={2.5} />
+                  Not a fit
+                </h3>
+                <div className="flex flex-col gap-5">
+                  {NOT_A_FIT.map(([lead, body]) => (
+                    <p
+                      key={lead}
+                      className="text-sm leading-relaxed text-m3-on-surface-variant font-medium"
+                    >
+                      <strong className="text-m3-on-surface font-bold">
+                        {lead}
+                      </strong>{" "}
+                      {body}
+                    </p>
+                  ))}
+                </div>
+              </Reveal>
             </div>
-            <Link
-              to="/builds"
-              className="text-[11px] font-bold uppercase tracking-widest text-m3-on-surface-variant hover:text-m3-primary transition-colors flex items-center gap-1"
-            >
-              All builds <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
-          {/* Every build shows, capped at six. A carousel was considered and
-              rejected: this section's whole job is "look how much shipped", and
-              a carousel hides two thirds of it behind a swipe. A wrapping grid
-              scales to six with no redesign. Two columns at exactly four, so
-              the fourth card isn't stranded alone on its own row. */}
+        </section>
+
+        {/* 06 — Closing Booking CTA (directly after Fit, with bounce-and-shake nudge) */}
+        <section
+          id="book"
+          ref={bottomBookingRef}
+          className="scroll-mt-24 relative overflow-hidden px-5 sm:px-6 md:px-14 py-12 md:py-16 liquid-glass-primary text-m3-on-primary border-b border-white/15"
+        >
           <div
-            className={`grid grid-cols-2 gap-3 md:gap-4 ${
-              homeBuilds.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"
-            }`}
-          >
-            {homeBuilds.map((build, bi) => {
-              // Not everything shipped has somewhere to go — the task engine was
-              // never published. Those cards point at the write-up instead of a
-              // dead "Open it", which is why they can be shown at all.
-              const shot = BUILD_SHOT[build.name];
-              const cardClass =
-                "group bg-m3-surface-variant/40 rounded-[24px] border border-m3-outline/5 overflow-hidden flex flex-col hover:bg-m3-surface hover:border-m3-primary/30 hover:shadow-xl hover:-translate-y-1 transition-all h-full";
+            aria-hidden="true"
+            className="absolute -top-24 -right-16 w-80 h-80 rounded-full bg-white/12 blur-3xl pointer-events-none"
+          />
+          <Reveal y={18} className="relative z-10 max-w-3xl">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary-container mb-2">
+              <span className="font-mono tabular-nums opacity-75">06</span>
+              <span aria-hidden="true">·</span>
+              <span>Start a conversation</span>
+            </div>
+            <h2 className="serif text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight leading-[1.12] mb-3 text-balance">
+              Book a 30-minute call
+            </h2>
+            <p className="text-sm sm:text-base text-m3-on-primary/85 font-medium leading-relaxed max-w-2xl mb-7">
+              No pitch. Tell me what you&apos;re dealing with &mdash; a traffic
+              drop, a new market launch, a CMS migration, or an editorial
+              workflow &mdash; and I&apos;ll tell you plainly if I can help.
+            </p>
 
-              const inner = (
-                <>
-                  {shot && (
-                    <div className="relative h-36 sm:h-44 md:h-64 overflow-hidden bg-m3-on-surface shrink-0 flex items-center justify-center">
-                      <img
-                        src={shot}
-                        alt={`${build.name} screenshot`}
-                        loading="lazy"
-                        className="h-full w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-m3-on-surface/50 via-transparent to-transparent pointer-events-none" />
-                    </div>
-                  )}
-                  <div className="p-3.5 sm:p-5 md:p-6 flex flex-col gap-2 md:gap-3 flex-1">
-                    <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-m3-primary">
-                      {build.status}
-                    </span>
-                    <span className="display text-sm md:text-lg font-extrabold tracking-tight text-m3-on-surface">
-                      {build.name}
-                    </span>
-                    <span className="text-xs md:text-sm leading-relaxed text-m3-on-surface-variant font-medium line-clamp-2 md:line-clamp-3">
-                      {build.what}
-                    </span>
-                    <span className="mt-auto pt-2 inline-flex items-center gap-1 text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-m3-primary group-hover:gap-1.5 transition-all">
-                      {build.url ? (
-                        <>
-                          Open it <ArrowUpRight className="w-3.5 h-3.5" />
-                        </>
-                      ) : (
-                        <>
-                          How it was built <ArrowRight className="w-3.5 h-3.5" />
-                        </>
-                      )}
-                    </span>
-                  </div>
-                </>
-              );
-
-              return build.url ? (
-                <Reveal key={build.name} index={bi}>
+            <div className="flex flex-wrap items-center gap-3">
+              <motion.div
+                ref={workWithMeScope}
+                className="inline-flex will-change-transform"
+              >
                 <a
-                  href={build.url}
+                  href={CAL_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cardClass}
+                  onClick={() => trackCta("consulting_book_call", "home_book")}
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] liquid-glass-pill text-m3-on-surface font-display font-bold px-6 py-3 rounded-m3-full hover:brightness-105 active:scale-95 transition-all text-sm tracking-wide whitespace-nowrap"
                 >
-                  {inner}
+                  Work with me &mdash; Book 30 min <ArrowRight className="w-4 h-4" />
                 </a>
-                </Reveal>
-              ) : (
-                <Reveal key={build.name} index={bi}>
-                <Link
-                  to={build.noteSlug ? `/notes/${build.noteSlug}` : "/builds"}
-                  className={cardClass}
-                >
-                  {inner}
-                </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-        </section>
+              </motion.div>
 
-        {/* 06 — Notes */}
-        <section id="notes" className="px-6 md:px-14 py-12 md:py-16 bg-m3-surface-variant border-t border-m3-outline/10">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-8">
-            <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-[12px] bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center shrink-0">
-                <BookOpen className="w-4 h-4" />
-              </span>
-              <span className="flex items-baseline gap-2">
-                <span className="font-mono text-[11px] font-bold text-m3-on-surface-variant/40">03</span>
-                <span className="font-display text-[11px] md:text-sm font-black uppercase tracking-[0.3em] text-m3-on-surface">
-                  Notes
-                </span>
-              </span>
-            </div>
-            <Link
-              to="/notes"
-              className="text-[11px] font-bold uppercase tracking-widest text-m3-on-surface-variant hover:text-m3-primary transition-colors flex items-center gap-1"
-            >
-              All notes <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          <div className="flex flex-col gap-4">
-            {getLatestNotes(3).map((note) => (
-              <Link
-                key={note.slug}
-                to={`/notes/${note.slug}`}
-                className="group bg-m3-surface rounded-[28px] border border-m3-outline/5 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-6 hover:border-m3-primary/30 hover:shadow-xl transition-all"
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                onClick={() => trackCta("consulting_email_me", "home_book")}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-white/12 backdrop-blur-md border border-white/30 text-m3-on-primary font-display font-bold px-6 py-3 rounded-m3-full hover:bg-white/20 active:scale-95 transition-all text-sm tracking-wide whitespace-nowrap"
               >
-                <div className="w-12 h-12 rounded-[16px] bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center shrink-0">
-                  <Clock className="w-6 h-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-m3-primary mb-2">
-                    {note.tag} · {note.readMinutes} min read · {formatNoteDate(note.date)}
-                  </div>
-                  <h3 className="display text-lg md:text-xl font-extrabold tracking-tight text-m3-on-surface mb-2 group-hover:text-m3-primary transition-colors">
-                    {note.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-m3-on-surface-variant font-medium max-w-xl line-clamp-2">
-                    {note.description}
-                  </p>
-                </div>
-                <span className="m3-button-tonal text-sm tracking-wide whitespace-nowrap flex items-center gap-2 shrink-0">
-                  Read <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* 09 — Second fork.
-            Anyone who scrolled a whole publication homepage is interested in
-            who wrote it. This used to offer one vague exit ("The full story");
-            it now names both, so the reader picks rather than guessing. */}
-        <section className="px-6 md:px-14 py-7 md:py-9 bg-m3-primary text-m3-on-primary">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="font-mono text-[11px] font-bold text-m3-on-primary/35">04</span>
-              <span className="font-display text-xs font-black uppercase tracking-[0.25em] text-m3-on-primary/60">
-                The operator behind the builds
-              </span>
+                <Mail className="w-4 h-4" />
+                Email me
+              </a>
             </div>
-            <h2 className="display text-xl md:text-[1.75rem] font-bold tracking-tighter leading-[0.95] mb-5">
-              11 years, three global media companies, $20M+ scaled — now an AI product builder shipping solo from Bengaluru.
-            </h2>
-            <div className="flex flex-wrap items-center gap-3">
+
+            <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-m3-on-primary/80">
+              <span>
+                11 years · 3 global media companies · $20M+ scaled
+              </span>
               <Link
                 to="/about"
-                onClick={() => trackCta("fork_the_work", "home_fork")}
-                className="inline-flex items-center gap-2 bg-m3-surface text-m3-on-surface font-display font-bold px-6 py-2.5 rounded-m3-full hover:m3-elevation-2 active:scale-95 transition-all text-sm tracking-wide"
+                onClick={() => trackCta("fork_the_work", "home_book")}
+                className="inline-flex items-center gap-1 font-bold text-m3-primary-container hover:underline underline-offset-4"
               >
-                The work <ArrowUpRight className="w-4 h-4" />
+                Read the full career story <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* 07 — Compact Recent Notes Strip */}
+        <section
+          id="notes"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-8 md:py-10 bg-gradient-to-b from-white/55 via-m3-surface/70 to-m3-surface-variant/30"
+        >
+          <div className="max-w-6xl mx-auto">
+            <Reveal y={14} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-5">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-[10px] liquid-glass-tint text-m3-on-primary-container flex items-center justify-center shrink-0">
+                  <BookOpen className="w-3.5 h-3.5" />
+                </span>
+                <span className="flex items-baseline gap-2">
+                  <span className="font-mono text-xs font-bold text-m3-on-surface-variant/60 tabular-nums">
+                    07
+                  </span>
+                  <span className="font-display text-sm font-extrabold tracking-wide text-m3-on-surface">
+                    Recent notes
+                  </span>
+                </span>
+              </div>
               <Link
-                to="/work-with-me"
-                onClick={() => trackCta("fork_work_with_me", "home_fork")}
-                className="inline-flex items-center gap-2 border border-m3-on-primary/40 text-m3-on-primary font-display font-bold px-6 py-2.5 rounded-m3-full hover:bg-m3-on-primary/10 active:scale-95 transition-all text-sm tracking-wide"
+                to="/notes"
+                className="inline-flex items-center gap-1 min-h-[44px] text-xs font-bold text-m3-on-surface-variant hover:text-m3-primary transition-colors"
               >
-                Work with me <ArrowUpRight className="w-4 h-4" />
+                All notes <ArrowRight className="w-3.5 h-3.5" />
               </Link>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              {getLatestNotes(3).map((note, idx) => (
+                <Reveal key={note.slug} index={idx} y={14} className="h-full">
+                  <Link
+                    to={`/notes/${note.slug}`}
+                    className="group liquid-glass-card rounded-[20px] p-4 sm:p-5 flex flex-col justify-between h-full hover:ring-1 hover:ring-m3-primary/30 hover:-translate-y-0.5 transition-all"
+                  >
+                    <div>
+                      <div className="text-[11px] font-semibold text-m3-primary mb-1.5">
+                        {note.tag} · {note.readMinutes} min · {formatNoteDate(note.date)}
+                      </div>
+                      <h3 className="font-display text-[15px] font-extrabold tracking-tight text-m3-on-surface leading-snug group-hover:text-m3-primary transition-colors">
+                        {note.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-m3-on-surface-variant font-medium line-clamp-2">
+                        {note.description}
+                      </p>
+                    </div>
+                    <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-m3-primary">
+                      Read note{" "}
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 10 — Footer */}
         <SiteFooter />
       </div>
     </div>

@@ -1,43 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   /* Editorial display serif — masthead-weight headlines and era markers on
      the proof-led sections (homepage hero, About timeline). Fraunces has a
-     wide optical-size axis, so one family covers both a 3rem hero line and
-     a small italic eyebrow without feeling like two different fonts. Used
-     sparingly: body copy and UI chrome stay on Outfit/Inter. */
+     wide optical-size axis, so one family covers both display headlines and
+     section headings without clashing with Plus Jakarta Sans UI/body copy. */
   --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   
-  /* Material 3 Tonal Palette - Expressive Green/Teal */
-  --color-m3-primary: #006D3B;
+  /* Material 3 Tonal Palette - Pale Executive Mint / Sage */
+  --color-m3-primary: #1B5E43;
   --color-m3-on-primary: #FFFFFF;
-  --color-m3-primary-container: #95F7B2;
-  --color-m3-on-primary-container: #00210E;
+  --color-m3-primary-container: #D7EFE3;
+  --color-m3-on-primary-container: #103022;
   
-  --color-m3-secondary: #4F6353;
+  --color-m3-secondary: #4C6358;
   --color-m3-on-secondary: #FFFFFF;
-  --color-m3-secondary-container: #D1E8D4;
-  --color-m3-on-secondary-container: #0C1F13;
+  --color-m3-secondary-container: #E5F1EA;
+  --color-m3-on-secondary-container: #162B21;
   
-  --color-m3-tertiary: #3B6470;
+  --color-m3-tertiary: #3F646B;
   --color-m3-on-tertiary: #FFFFFF;
-  --color-m3-tertiary-container: #BFE9F7;
-  --color-m3-on-tertiary-container: #001F27;
+  --color-m3-tertiary-container: #DFEFF2;
+  --color-m3-on-tertiary-container: #10262B;
   
   --color-m3-error: #BA1A1A;
   --color-m3-on-error: #FFFFFF;
   --color-m3-error-container: #FFDAD6;
   --color-m3-on-error-container: #410002;
   
-  --color-m3-surface: #FBFDF8;
-  --color-m3-on-surface: #191C19;
-  --color-m3-surface-variant: #DCE5DB;
-  --color-m3-on-surface-variant: #414941;
-  --color-m3-outline: #717971;
+  --color-m3-surface: #FAFDFB;
+  --color-m3-on-surface: #171F1B;
+  --color-m3-surface-variant: #EDF4F0;
+  --color-m3-on-surface-variant: #46524C;
+  --color-m3-outline: #7A8880;
   
   --radius-m3-sm: 8px;
   --radius-m3-md: 12px;
@@ -52,8 +51,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 109, 59, 0.2)); }
-    50% { filter: drop-shadow(0 0 20px rgba(0, 109, 59, 0.4)); }
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(27, 94, 67, 0.14)); }
+    50% { filter: drop-shadow(0 0 18px rgba(27, 94, 67, 0.26)); }
   }
 
   @keyframes sparkle-twinkle {
@@ -79,6 +78,12 @@
   }
   body {
     @apply bg-m3-surface text-m3-on-surface antialiased;
+    background-image:
+      radial-gradient(62% 48% at 12% 4%, rgba(193, 232, 214, 0.55) 0%, rgba(193, 232, 214, 0) 70%),
+      radial-gradient(50% 42% at 88% 12%, rgba(203, 234, 238, 0.45) 0%, rgba(203, 234, 238, 0) 68%),
+      radial-gradient(55% 45% at 50% 62%, rgba(215, 239, 227, 0.42) 0%, rgba(215, 239, 227, 0) 72%),
+      linear-gradient(180deg, #F4FAF7 0%, #FAFDFB 48%, #F1F8F4 100%);
+    background-attachment: fixed;
   }
 }
 
@@ -110,18 +115,18 @@
 
 /* M3 Elevation (Tonal) */
 @utility m3-elevation-1 {
-  background: linear-gradient(0deg, rgba(0, 109, 59, 0.05), rgba(0, 109, 59, 0.05)), var(--color-m3-surface);
-  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(0deg, rgba(27, 94, 67, 0.05), rgba(27, 94, 67, 0.05)), var(--color-m3-surface);
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.22), 0px 1px 3px 1px rgba(0, 0, 0, 0.1);
 }
 
 @utility m3-elevation-2 {
-  background: linear-gradient(0deg, rgba(0, 109, 59, 0.08), rgba(0, 109, 59, 0.08)), var(--color-m3-surface);
-  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(0deg, rgba(27, 94, 67, 0.08), rgba(27, 94, 67, 0.08)), var(--color-m3-surface);
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.22), 0px 2px 6px 2px rgba(0, 0, 0, 0.12);
 }
 
 @utility m3-elevation-3 {
-  background: linear-gradient(0deg, rgba(0, 109, 59, 0.11), rgba(0, 109, 59, 0.11)), var(--color-m3-surface);
-  box-shadow: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(0deg, rgba(27, 94, 67, 0.11), rgba(27, 94, 67, 0.11)), var(--color-m3-surface);
+  box-shadow: 0px 4px 8px 3px rgba(0, 0, 0, 0.12), 0px 1px 3px rgba(0, 0, 0, 0.22);
 }
 
 /* Shadow-only elevation for filled/dark buttons with light text — unlike
@@ -132,20 +137,122 @@
   filter: brightness(1.06);
 }
 
+/* iOS Liquid Glass Surfaces */
+@utility liquid-glass-shell {
+  background: linear-gradient(
+    180deg,
+    rgba(252, 254, 253, 0.78) 0%,
+    rgba(241, 248, 244, 0.72) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(27, 94, 67, 0.08),
+    0 24px 60px -20px rgba(16, 48, 34, 0.14),
+    0 8px 24px -10px rgba(16, 48, 34, 0.08);
+}
+
+@utility liquid-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(244, 250, 247, 0.64) 100%
+  );
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+@utility liquid-glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(245, 251, 248, 0.66) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(27, 94, 67, 0.04),
+    0 0 0 1px rgba(27, 94, 67, 0.08),
+    0 10px 28px -14px rgba(16, 48, 34, 0.12);
+}
+
+@utility liquid-glass-tint {
+  background: linear-gradient(
+    155deg,
+    rgba(235, 245, 239, 0.76) 0%,
+    rgba(222, 239, 230, 0.52) 100%
+  );
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 0 0 1px rgba(27, 94, 67, 0.08),
+    0 6px 20px -12px rgba(16, 48, 34, 0.09);
+}
+
+@utility liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(241, 249, 245, 0.7) 100%
+  );
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 1px rgba(27, 94, 67, 0.09),
+    0 6px 16px -8px rgba(16, 48, 34, 0.14);
+}
+
+@utility liquid-glass-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 114, 83, 0.92) 0%,
+    rgba(22, 83, 59, 0.97) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(8, 32, 22, 0.28),
+    0 10px 24px -10px rgba(16, 56, 39, 0.42);
+}
+
+@utility liquid-glass-dark {
+  background: linear-gradient(
+    160deg,
+    rgba(23, 33, 28, 0.94) 0%,
+    rgba(17, 29, 24, 0.9) 100%
+  );
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
 @utility m3-card {
-  @apply bg-m3-surface-variant rounded-m3-xl p-6 transition-all;
+  @apply liquid-glass-card rounded-m3-xl p-6 transition-all;
 }
 
 @utility m3-button-filled {
-  @apply bg-m3-primary text-m3-on-primary font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:m3-elevation-1-shadow active:scale-95;
+  @apply liquid-glass-primary text-m3-on-primary font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:m3-elevation-1-shadow active:scale-95;
 }
 
 @utility m3-button-tonal {
-  @apply bg-m3-secondary-container text-m3-on-secondary-container font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:m3-elevation-1 active:scale-95;
+  @apply liquid-glass-tint text-m3-on-secondary-container font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:liquid-glass-card active:scale-95;
 }
 
 @utility m3-button-outlined {
-  @apply border border-m3-outline text-m3-primary font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:bg-m3-primary/5 active:scale-95;
+  @apply liquid-glass-pill text-m3-primary font-display font-medium px-6 py-2.5 rounded-m3-full transition-all hover:brightness-105 active:scale-95;
 }
 
 .prose-notes {

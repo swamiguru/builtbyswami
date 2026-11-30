@@ -56,7 +56,7 @@ function FootHeading({ children }: { children: React.ReactNode }) {
  */
 export default function SiteFooter({ className = "" }: SiteFooterProps) {
   return (
-    <footer className={`bg-m3-surface border-t border-m3-outline/10 rounded-b-m3-xl md:rounded-b-[32px] ${className}`}>
+    <footer className={`liquid-glass-bar border-t border-white/70 rounded-b-m3-xl md:rounded-b-[32px] ${className}`}>
       {/* Top tier — signoff, subscribe & nav */}
       <div className="px-5 sm:px-8 md:px-12 pt-6 md:pt-8 pb-5 md:pb-6 flex flex-col md:flex-row md:items-start gap-6 md:gap-10 justify-between">
         <div className="max-w-sm">
@@ -70,7 +70,7 @@ export default function SiteFooter({ className = "" }: SiteFooterProps) {
             href="https://longpress.news"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 bg-m3-primary text-m3-on-primary font-display font-bold px-4 py-2 rounded-m3-full hover:m3-elevation-1-shadow active:scale-95 transition-all text-xs sm:text-sm tracking-wide shadow-xs cursor-pointer"
+            className="mt-3 inline-flex items-center gap-1.5 liquid-glass-primary text-m3-on-primary font-display font-bold px-4 py-2 rounded-m3-full hover:m3-elevation-1-shadow active:scale-95 transition-all text-xs sm:text-sm tracking-wide cursor-pointer"
           >
             Read Long Press <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
@@ -125,7 +125,7 @@ export default function SiteFooter({ className = "" }: SiteFooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`@builtbyswami on ${s.name}`}
-              className="w-8 h-8 md:w-8.5 md:h-8.5 bg-m3-surface-variant text-m3-on-surface-variant rounded-full flex items-center justify-center hover:bg-m3-primary hover:text-m3-on-primary transition-colors shadow-xs"
+              className="w-8.5 h-8.5 md:w-9 md:h-9 liquid-glass-pill text-m3-on-surface-variant rounded-full flex items-center justify-center hover:bg-m3-primary hover:text-m3-on-primary hover:border-m3-primary transition-colors"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 md:w-4 md:h-4" aria-hidden="true">
                 <path d={s.path} />
