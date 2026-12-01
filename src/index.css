@@ -70,6 +70,99 @@
     50%, 95% { opacity: 0; }
     100% { opacity: 1; }
   }
+
+  @keyframes phone-ring-idle {
+    0%, 74%, 100% { transform: rotate(0deg); }
+    78% { transform: rotate(-11deg); }
+    82% { transform: rotate(12deg); }
+    86% { transform: rotate(-9deg); }
+    90% { transform: rotate(7deg); }
+    94% { transform: rotate(-3deg); }
+  }
+
+  @keyframes phone-ring-hover {
+    0%, 58%, 100% { transform: rotate(0deg) scale(1); }
+    10% { transform: rotate(-14deg) scale(1.04); }
+    20% { transform: rotate(14deg) scale(1.04); }
+    30% { transform: rotate(-11deg) scale(1.03); }
+    40% { transform: rotate(9deg) scale(1.02); }
+    50% { transform: rotate(-4deg) scale(1); }
+  }
+
+  @keyframes phone-wave-idle {
+    0%, 73%, 100% { opacity: 0.45; transform: scale(0.94); }
+    80%, 89% { opacity: 1; transform: scale(1.06); }
+  }
+
+  @keyframes phone-wave-idle-outer {
+    0%, 76%, 100% { opacity: 0.2; transform: scale(0.88); }
+    83%, 92% { opacity: 0.88; transform: scale(1.08); }
+  }
+
+  @keyframes phone-wave-hover {
+    0% { opacity: 0.25; transform: scale(0.86); }
+    35% { opacity: 1; transform: scale(1.1); }
+    70%, 100% { opacity: 0.3; transform: scale(0.94); }
+  }
+}
+
+/* Animated ringing phone icon — compositor-only transform & opacity */
+.ringing-phone-handset {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: phone-ring-idle 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ringing-phone-wave-1,
+.ringing-phone-wave-2 {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+
+.ringing-phone-wave-1 {
+  animation: phone-wave-idle 4.6s ease-out infinite;
+}
+
+.ringing-phone-wave-2 {
+  animation: phone-wave-idle-outer 4.6s ease-out infinite;
+}
+
+.group:hover .ringing-phone-handset,
+.group:focus-visible .ringing-phone-handset {
+  animation: phone-ring-hover 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.group:hover .ringing-phone-wave-1,
+.group:focus-visible .ringing-phone-wave-1 {
+  animation: phone-wave-hover 1.15s ease-out infinite;
+}
+
+.group:hover .ringing-phone-wave-2,
+.group:focus-visible .ringing-phone-wave-2 {
+  animation: phone-wave-hover 1.15s ease-out 0.14s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringing-phone-handset,
+  .ringing-phone-wave-1,
+  .ringing-phone-wave-2,
+  .group:hover .ringing-phone-handset,
+  .group:focus-visible .ringing-phone-handset,
+  .group:hover .ringing-phone-wave-1,
+  .group:focus-visible .ringing-phone-wave-1,
+  .group:hover .ringing-phone-wave-2,
+  .group:focus-visible .ringing-phone-wave-2 {
+    animation: none;
+    transform: none;
+  }
+
+  .ringing-phone-wave-1 {
+    opacity: 0.85;
+  }
+
+  .ringing-phone-wave-2 {
+    opacity: 0.5;
+  }
 }
 
 @layer base {

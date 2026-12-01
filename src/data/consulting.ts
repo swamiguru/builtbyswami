@@ -23,6 +23,8 @@ export interface ConsultingService {
   shortName: string;
   duration: string;
   meta: string;
+  headlineMetric: string;
+  shortSummary: string;
   startHere?: boolean;
   summary: string;
   takeaways: string[];
@@ -42,6 +44,9 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     shortName: "Site Health Audit",
     duration: "1–2 weeks",
     meta: "1–2 weeks · fixed scope · start here",
+    headlineMetric: "90-day ranked fix plan",
+    shortSummary:
+      "A sharp technical and editorial audit of search, Search Console, GA4 tagging, and site architecture — ranked by impact, owner, and effort so your team can ship fixes on Monday.",
     startHere: true,
     summary:
       "A written audit of how your site is actually found, measured and structured, not a crawler export. Search and indexing, Google Search Console, GA4 and tag setup, site architecture and navigation, and the technical issues quietly costing you traffic. You get a ranked list of what to fix first, who owns it and how much effort each fix takes, so your team can start on Monday.",
@@ -84,6 +89,9 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     shortName: "Market Launch",
     duration: "2–3 weeks",
     meta: "2–3 weeks · fixed scope",
+    headlineMetric: "$20M+ Yr 1 · 5 titles launched",
+    shortSummary:
+      "A decision-ready regional go-to-market plan covering audience sizing, localisation architecture, ad & commerce stack, and regulatory timing — before engineering writes a line of code.",
     summary:
       "A written go-to-market plan for a new region, with the platform, content, commercial and regulatory decisions already made — not a list of things to figure out. Audience and revenue modelling, platform readiness, localisation architecture, ad and commerce stack, launch sequencing, and the risks that actually move launch dates.",
     takeaways: ["Go-to-market plan", "Go/No-Go framework", "Ranked launch risks"],
@@ -126,6 +134,9 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     shortName: "CMS Migration",
     duration: "2–3 weeks",
     meta: "2–3 weeks · fixed scope",
+    headlineMetric: "13 properties · 0 rollbacks",
+    shortSummary:
+      "The migration blueprint that protects search equity and revenue through cutover — content model, redirect ownership, ad/commerce integrations, and a board-defensible phased rollout.",
     summary:
       "The replatform plan that protects your traffic and revenue through the cutover. Content modelling, taxonomy, redirect and SEO strategy, integration surface, ad and commerce continuity, your team's workflow on the far side, and a phased cutover you can defend to your board.",
     takeaways: ["Replatform plan", "Redirect & SEO strategy", "Phased cutover plan"],
@@ -170,6 +181,9 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     shortName: "AI Workflows",
     duration: "2–3 weeks",
     meta: "2–3 weeks · fixed scope",
+    headlineMetric: "50% faster · +11% ad rev/visit",
+    shortSummary:
+      "I find the repeatable manual bottlenecks in your editorial or product ops, ship working AI automations with real guardrails, and hand them to your team — never just a policy deck.",
     summary:
       "For teams whose content or product workflow hasn't caught up with what AI can actually do. I map where the manual work is, build the automation with real guardrails, and hand your team something they'll actually use — not a policy doc, not a workshop. This is the same approach that cut a launch programme's time-to-market by 50% and lifted ad revenue per visit ~11%, with the same five-person team.",
     takeaways: ["Mapped workflow", "Working automation", "Team handover"],
@@ -209,6 +223,9 @@ export const CONSULTING_SERVICES: ConsultingService[] = [
     shortName: "Build Sprint",
     duration: "2–3 weeks",
     meta: "2–3 weeks · fixed scope",
+    headlineMetric: "Clickable prototype in 2–3 wks",
+    shortSummary:
+      "A working clickable tool in your hands before you commit full engineering — scoped to one real publisher problem with a clean handover brief for your dev team.",
     summary:
       "A working prototype in your hands, not a slide deck. For teams who need to see the thing before committing engineering to it. I build and ship my own products — this is that, pointed at your problem.",
     takeaways: ["Working prototype", "Short written brief", "Engineer handover note"],
@@ -343,5 +360,114 @@ export const NOT_A_FIT: [string, string][] = [
   [
     "You need an engineer to own your codebase.",
     "I build working prototypes and I ship my own products, but I'm a product lead, not your engineering hire.",
+  ],
+];
+
+export const WHY_WORK_METRICS: {
+  value: string;
+  label: string;
+  detail: string;
+}[] = [
+  {
+    value: "5 + 11 yrs",
+    label: "Ops desk to product lead",
+    detail: "Five years running the Metro World News service desk before 11 years leading product.",
+  },
+  {
+    value: "16 teams",
+    label: "Aligned through cutover",
+    detail: "Editorial, SEO, ad-tech, legal, and engineering kept in sync — not just a roadmap.",
+  },
+  {
+    value: "0 rollbacks",
+    label: "Across 13 replatforms",
+    detail: "Traffic protected through high-stakes CMS cutovers and 20 global brand launches.",
+  },
+];
+
+export interface HubDomain {
+  id: string;
+  title: string;
+  count: string;
+  teams: string[];
+}
+
+export const HUB_DOMAINS: HubDomain[] = [
+  {
+    id: "platform",
+    title: "Platform & Delivery",
+    count: "04 teams",
+    teams: ["Engineering & Core Platform", "CMS & Cloud / CDN", "Design", "Legal & Compliance"],
+  },
+  {
+    id: "editorial",
+    title: "Editorial & Content",
+    count: "04 teams",
+    teams: [
+      "Editorial & Content Strategy",
+      "Newsletters",
+      "Social & Video",
+      "Content Recommendations",
+    ],
+  },
+  {
+    id: "revenue",
+    title: "Revenue & Commercial",
+    count: "04 teams",
+    teams: [
+      "Ad Tech",
+      "Subscriptions",
+      "Affiliate Commerce",
+      "Commercial & Marketing",
+    ],
+  },
+  {
+    id: "growth",
+    title: "Search & Analytics",
+    count: "04 teams",
+    teams: [
+      "SEO & Search Console",
+      "Data & Analytics (GA4 / GTM)",
+      "Audience Development",
+      "Marketing Technology",
+    ],
+  },
+];
+
+export const COMPACT_GOOD_FIT: [string, string][] = [
+  [
+    "Search traffic slipped or analytics don't match.",
+    "A 1–2 week audit surfaces what broke and what to fix Monday.",
+  ],
+  [
+    "Launching a brand into a new region.",
+    "Platform, localisation, ad stack, and SEO working on day one.",
+  ],
+  [
+    "Replatforming or migrating your CMS.",
+    "Redirects, taxonomy, and integrations protected through cutover.",
+  ],
+  [
+    "Turning AI into real newsroom speed.",
+    "Working automations with guardrails — not workshops or policy decks.",
+  ],
+  [
+    "Need senior product leadership part-time.",
+    "Fractional seat (2–3 days/wk) before hiring full-time.",
+  ],
+];
+
+export const COMPACT_NOT_A_FIT: [string, string][] = [
+  [
+    "Need a delivery PM for tickets and standups.",
+    "Best used where platform and commercial calls are high-stakes.",
+  ],
+  [
+    "Shopping for the lowest hourly bid.",
+    "Fixed-scope pricing matched to outcomes, never discounted thin work.",
+  ],
+  [
+    "Looking for a full-time production engineer.",
+    "I ship working prototypes, then hand cleanly to your dev team.",
   ],
 ];
