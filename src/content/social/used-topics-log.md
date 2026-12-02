@@ -843,3 +843,12 @@
 2026-12-01 | T | India / EV | Ola Electric sixth in November electric two-wheeler registrations | (Inc42)
 2026-12-01 | T | Global / AI / Productivity | AWS Quick adds AI-first docs, sheets and slides | (TechCrunch)
 2026-12-01 | T | Global / Apps / Music | Apple Music Replay shows all-time listening history | (TechCrunch)
+2026-12-02 | 1 | India / News & Commentary / Telecom | DoT SIM-binding for WhatsApp/Telegram, starts 1 Jan 2027, industry asks for ramp-up | WhatsApp has to stay tied to your SIM (MediaNama, Inc42, Outlook Business)
+2026-12-02 | 2 | Global / AI / Pricing | Gemini 4 Argon API price doubles Dec 1, $4/$20 per million tokens | Intro price is over (IBTimes SG)
+2026-12-02 | 4 | India / Hot Take / Telecom (opinion) | TRAI orders caller-ID apps to upload spam reports daily to UCC portal, both numbers included | Spam reports travel with your number; opinion quota (MediaNama)
+2026-12-02 | 5 | Global / Community Poll / AI | Poll: one AI subscription for 2027 (ChatGPT, Gemini, Claude, Perplexity) | text-only poll, tied to Argon price rise
+2026-12-02 | T | India / Space | ISRO reportedly still targets December for uncrewed Gaganyaan G1, secondary report | (Indian Defence News)
+2026-12-02 | T | India / Telecom Policy | DoT asks TRAI to review net neutrality rules, network slicing | (MediaNama)
+2026-12-02 | T | India / Payments / UPI | Static UPI QR codes cross 1.01 billion in October, Yes Bank 64% | (MediaNama)
+2026-12-02 | T | Global / Streaming | Disney+ and Hulu merge into one app from Dec 1 | (TechCrunch)
+2026-12-02 | T | Global / Apple / Siri | iOS 27.3 beta 3 brings Siri AI to HomePod mini 2 | (9to5Mac)
