@@ -852,3 +852,13 @@
 2026-12-02 | T | India / Payments / UPI | Static UPI QR codes cross 1.01 billion in October, Yes Bank 64% | (MediaNama)
 2026-12-02 | T | Global / Streaming | Disney+ and Hulu merge into one app from Dec 1 | (TechCrunch)
 2026-12-02 | T | Global / Apple / Siri | iOS 27.3 beta 3 brings Siri AI to HomePod mini 2 | (9to5Mac)
+
+2026-12-04 | 1 | India / News & Commentary / Policy | MeitY Nov 30 letter asks platforms to tell users of Rule 3(1)(d) takedown intimations; request only, no deadline | Your post vanished, who asked (MediaNama); carousel
+2026-12-04 | 2 | India / Security / Android | Android fake call detection + Messages Scam Detection coming to India, Dec 2026 | Android checks your caller (Google blog, TechCrunch); carousel
+2026-12-04 | 4 | India / Hot Take / Phones (opinion) | Samsung, Motorola, OnePlus, POCO India price rises from Dec 1 (S25 Ultra +Rs 10,000) | Waiting for a December deal is a bad bet; opinion quota; carousel (PCQuest, India TV)
+2026-12-04 | 5 | Global / Hot Take / Apps (opinion) | Apple 2026 App Store Awards: (Not Boring) Camera, no-AI, iPhone App of the Year | opinion quota (Apple Newsroom, TechCrunch)
+2026-12-04 | T | India / E-commerce | Flipkart names Rohit Bhagat CEO from late Feb 2027 | (Business Standard)
+2026-12-04 | T | India / Payments / UPI | NPCI reportedly considering another extension of 30% UPI app cap | (Inc42)
+2026-12-04 | T | India / AI / Startups | Eternal launches Ether no-code AI agent platform | (Inc42)
+2026-12-04 | T | Global / Privacy / Banking | US banks sent applicant SSNs to ad tools incl Reddit, X | (TechCrunch)
+2026-12-04 | T | Global / Security / Big Tech | Eight tech firms back faster post-quantum migration | (9to5Mac)

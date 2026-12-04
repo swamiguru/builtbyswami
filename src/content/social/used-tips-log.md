@@ -176,3 +176,5 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-11-30 | YouTube | Cancel/audit channel memberships - Android: profile picture > Purchases and memberships > select > Cancel membership & perks; computer: youtube.com/paid_memberships > Manage membership > Cancel; no part-period refund, members can't pause (paired with Samay Raina 1M members)
 2026-12-01 | Google Pay | Know your bill amount - Pay Bills > search gas company > add with Customer ID; tap biller under Business section to see current/upcoming amount; payments can take up to 3 business days to show (paired with Surat fake gas-bill APK ring)
 2026-12-02 | WhatsApp | Two-step verification - Settings > Account > Two-step verification > Turn on/Enable, six-digit PIN plus recovery email; PIN asked when the number is registered on a new phone (paired with DoT SIM-binding story)
+
+2026-12-04 | Instagram | Account Status - Settings > Account > Account Status (or search it in settings); shows removed content, recommendation eligibility, feature restrictions, disable risk, request a review (paired with MeitY takedown-notice letter)

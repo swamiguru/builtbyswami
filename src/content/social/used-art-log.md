@@ -14,3 +14,8 @@
 2026-12-02 | 2 | flash | metal price-label gun beside a small blank label and a double-size lime one | ink blue, off-white, lime
 2026-12-02 | 3 | misprint | cloakroom ticket pinned to a coat lapel facing a torn lime half held in a hand | teal, cream, lime
 2026-12-02 | 4 | cutout | pad of blank sheets with a hand peeling the top copy toward a rubber stamp | mustard, charcoal, lime
+2026-12-04 | 1 | flash | bare picture nail over a pale frame mark with a taped lime slip | cobalt, off-white, lime
+2026-12-04 | 2 | cutout | tin-can telephone line with a gloved hand clipping a lime clothes peg | tomato, cream, lime
+2026-12-04 | 3 | misprint | magnifying glass over a row of blank instant photos, one lime | bubblegum pink, ink, lime
+2026-12-04 | 4 | cutout | stepladder with a lime swing tag at the top, hand reaching short | mustard, charcoal, lime
+2026-12-04 | 5 | flash | brass cable shutter release wearing a lime laurel wreath | violet, off-white, lime
