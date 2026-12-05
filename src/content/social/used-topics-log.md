@@ -862,3 +862,12 @@
 2026-12-04 | T | India / AI / Startups | Eternal launches Ether no-code AI agent platform | (Inc42)
 2026-12-04 | T | Global / Privacy / Banking | US banks sent applicant SSNs to ad tools incl Reddit, X | (TechCrunch)
 2026-12-04 | T | Global / Security / Big Tech | Eight tech firms back faster post-quantum migration | (9to5Mac)
+2026-12-05 | 1 | India / Big Tech / E-commerce / Apps | Amazon closes Kindle Store on Amazon.in 26 Feb 2027, UPI gone, KU ends | Your Kindle books stay, UPI doesn't (About Amazon India, Business Today, Inc42); carousel
+2026-12-05 | 2 | Global / Regulation / Platforms | EU preliminary DSA finding: Meta failing on scam ads, up to 6% turnover | Brussels says Meta isn't stopping scam ads (European Commission, Help Net Security)
+2026-12-05 | 4 | India / Myth-Buster / Cybersecurity (opinion) | Myth: AI broke UPI/Aadhaar encryption; Anthropic lattice research theoretical, govt PQC alert reported | AI broke UPI? No (Inc42, BetaNews, The Decoder); opinion quota; carousel
+2026-12-05 | 5 | Global / Hot Take / AI Work (opinion) | Gallup: frequent AI users save drafting time, expectations rise | AI saved you time, then your target moved (Gallup); opinion quota
+2026-12-05 | T | India / Fintech | Razorpay IPO papers flag about Rs 77 crore recent cyber losses | (MediaNama)
+2026-12-05 | T | India / Connectivity | Starlink says it meets India security conditions, awaits approvals and spectrum | (Inc42)
+2026-12-05 | T | Global / Chips / Policy | Nvidia testimony fallout, Lutnick testifies Dec 17 | (TechCrunch)
+2026-12-05 | T | Global / AI | OpenAI dots reaches ChatGPT Plus worldwide | (OpenAI)
+2026-12-05 | T | Global / Gadgets / AI | Meta Muse Charm $299 US only | (Meta Newsroom)

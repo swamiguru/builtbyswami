@@ -178,3 +178,4 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-12-02 | WhatsApp | Two-step verification - Settings > Account > Two-step verification > Turn on/Enable, six-digit PIN plus recovery email; PIN asked when the number is registered on a new phone (paired with DoT SIM-binding story)
 
 2026-12-04 | Instagram | Account Status - Settings > Account > Account Status (or search it in settings); shows removed content, recommendation eligibility, feature restrictions, disable risk, request a review (paired with MeitY takedown-notice letter)
+2026-12-05 | Parivahan e-Challan (NextGen eChallan portal) | Verify a challan SMS by typing echallan.parivahan.nic.in yourself and searching vehicle/challan/DL number; check payment status, receipts, file a grievance for a wrong challan (paired with Chennai fake-challan texts)

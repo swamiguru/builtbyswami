@@ -19,3 +19,8 @@
 2026-12-04 | 3 | misprint | magnifying glass over a row of blank instant photos, one lime | bubblegum pink, ink, lime
 2026-12-04 | 4 | cutout | stepladder with a lime swing tag at the top, hand reaching short | mustard, charcoal, lime
 2026-12-04 | 5 | flash | brass cable shutter release wearing a lime laurel wreath | violet, off-white, lime
+2026-12-05 | 1 | flash | cloth-bound book in a torn overseas parcel with a blank lime stamp | forest green, cream, lime
+2026-12-05 | 2 | cutout | torn kitchen sieve letting a lime ball through | cobalt, cream, lime
+2026-12-05 | 3 | misprint | mousetrap baited with a lime ticket in front of a tin toy car | mustard, charcoal, lime
+2026-12-05 | 4 | flash | lime paper sledgehammer resting on an uncracked egg | violet, off-white, lime
+2026-12-05 | 5 | misprint | hand scrubbing with a lime eraser beside a heap of crumbs | tangerine, pale blue, lime
