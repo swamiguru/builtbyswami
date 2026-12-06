@@ -24,3 +24,8 @@
 2026-12-05 | 3 | misprint | mousetrap baited with a lime ticket in front of a tin toy car | mustard, charcoal, lime
 2026-12-05 | 4 | flash | lime paper sledgehammer resting on an uncracked egg | violet, off-white, lime
 2026-12-05 | 5 | misprint | hand scrubbing with a lime eraser beside a heap of crumbs | tangerine, pale blue, lime
+2026-12-06 | 1 | cutout | striped toll barrier over paper shopfronts with a coin sliced into a lime wedge | teal, cream, lime
+2026-12-06 | 2 | flash | velvet rope stanchion with a blank card held outside and a lime tag | mustard, charcoal, lime
+2026-12-06 | 3 | misprint | leaking kitchen tap with lime handle and drips | cobalt, peach, lime
+2026-12-06 | 4 | cutout | emergency stop button under a lime flip-up guard | tomato, cream, lime
+2026-12-06 | 5 | flash | empty tip jar beside blank cassette with lime tape ribbon | ink blue, off-white, lime

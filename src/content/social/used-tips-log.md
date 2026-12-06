@@ -179,3 +179,4 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 
 2026-12-04 | Instagram | Account Status - Settings > Account > Account Status (or search it in settings); shows removed content, recommendation eligibility, feature restrictions, disable risk, request a review (paired with MeitY takedown-notice letter)
 2026-12-05 | Parivahan e-Challan (NextGen eChallan portal) | Verify a challan SMS by typing echallan.parivahan.nic.in yourself and searching vehicle/challan/DL number; check payment status, receipts, file a grievance for a wrong challan (paired with Chennai fake-challan texts)
+2026-12-06 | Google Play | Cancel/pause subscriptions - play.google.com/store/account/subscriptions > plan > Cancel subscription, or Manage > Pause payments (some apps, 1 week to 3 months); uninstalling does not cancel; add backup payment method (paired with Supreme Court Play billing story)
