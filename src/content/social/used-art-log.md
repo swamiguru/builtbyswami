@@ -29,3 +29,8 @@
 2026-12-06 | 3 | misprint | leaking kitchen tap with lime handle and drips | cobalt, peach, lime
 2026-12-06 | 4 | cutout | emergency stop button under a lime flip-up guard | tomato, cream, lime
 2026-12-06 | 5 | flash | empty tip jar beside blank cassette with lime tape ribbon | ink blue, off-white, lime
+2026-12-07 | 1 | cutout | paper slips pegged on a clothesline, one lime | tomato, cream, lime
+2026-12-07 | 2 | misprint | hot-air balloon overloaded with desk lamps | cobalt, peach, lime
+2026-12-07 | 3 | flash | steel tiffin carrier with lime string and folded note | forest green, cream, lime
+2026-12-07 | 4 | cutout | loan slips stacked on a toothpick, lime slip on top | mustard, charcoal, lime
+2026-12-07 | 5 | flash | torn paper takeaway bag with lime receipt strip | violet, off-white, lime
