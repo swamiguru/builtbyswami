@@ -34,3 +34,8 @@
 2026-12-07 | 3 | flash | steel tiffin carrier with lime string and folded note | forest green, cream, lime
 2026-12-07 | 4 | cutout | loan slips stacked on a toothpick, lime slip on top | mustard, charcoal, lime
 2026-12-07 | 5 | flash | torn paper takeaway bag with lime receipt strip | violet, off-white, lime
+2026-12-08 | 1 | cutout | service bell on a paper car dashboard with a lime disc behind the button | rust red, cream, lime
+2026-12-08 | 2 | flash | two wooden jigsaw pieces on a steel tray that don't fit, one lime | slate grey, off-white, lime
+2026-12-08 | 3 | misprint | fan of blank luggage tags, one lime tag torn in two | ink blue, pale yellow, lime
+2026-12-08 | 4 | misprint | public water tap with a lime coin box bolted below the spout | maroon, peach, lime
+2026-12-08 | 5 | flash | sandcastle on a tray eroding in water, lime toy spade | sky blue, charcoal, lime
