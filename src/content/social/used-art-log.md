@@ -39,3 +39,8 @@
 2026-12-08 | 3 | misprint | fan of blank luggage tags, one lime tag torn in two | ink blue, pale yellow, lime
 2026-12-08 | 4 | misprint | public water tap with a lime coin box bolted below the spout | maroon, peach, lime
 2026-12-08 | 5 | flash | sandcastle on a tray eroding in water, lime toy spade | sky blue, charcoal, lime
+2026-12-09 | 1 | cutout | paper piggy bank with lime tape over the coin slot | cobalt, cream, lime
+2026-12-09 | 2 | flash | bicycle brake lever clamped to a steel tray beside a cardboard box | tangerine, charcoal, lime
+2026-12-09 | 3 | misprint | smoke detector with lime LED and a curl of paper smoke | forest green, pale yellow, lime
+2026-12-09 | 4 | cutout | torn patient-file folder spilling lime strip onto steel tray | maroon, peach, lime
+2026-12-09 | 5 | misprint | gumball-style vending machine with one lime capsule in the tray | sky blue, charcoal, lime
