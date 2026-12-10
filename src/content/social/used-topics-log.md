@@ -907,3 +907,12 @@
 2026-12-09 | T | Global / Apple / AI | iOS 27.3 RC code points to ChatGPT and Claude on HomeView, rumor | (9to5Mac)
 2026-12-09 | T | Global / AI / Legal | NYT sues SpaceX AI unit over Grok copyright | (The Verge)
 2026-12-09 | T | Global / Chips / Governance | Investor sues Nvidia board over rehiring Jensen Huang | (The Guardian)
+2026-12-10 | 1 | India / Cybersecurity & Apps | WhatsApp Scam Alert + SEBI investment-scam drive | Stranger with a stock tip? (Meta Newsroom, MediaNama); carousel
+2026-12-10 | 2 | Global / Big Tech Business | Nvidia delayed 10-Q, possible export penalties, Huang salary $1 | Salary: one dollar (Yahoo Finance, TechCrunch); new hard development
+2026-12-10 | 4 | India / Hot Take / Phones (opinion) | Motorola Signature 27 launched Rs 1,34,999 | Same name, double price (ETV Bharat, Gizbot); carousel
+2026-12-10 | 5 | Global / Hot Take / Privacy (opinion) | Amazon Bee Eclipse always-listening wearable | Is that thing listening? (TechCrunch, 9to5Google)
+2026-12-10 | T | India | Gujarat Police arrest teenager over 2,171 malicious APK files | (DeshGujarat)
+2026-12-10 | T | India | Government departments told to spend 15% of IT budgets on cybersecurity | (MediaNama)
+2026-12-10 | T | India | RBI draft would make NBFCs publish loan rates and APRs online | (MediaNama)
+2026-12-10 | T | Global | Spotify cuts about 400 jobs, with more possible in 2027 | (Spotify filing, SEC)
+2026-12-10 | T | Global | Google takes its Gemini business agent global, with Claude as an option | (Google)

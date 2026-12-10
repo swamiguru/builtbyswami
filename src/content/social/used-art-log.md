@@ -44,3 +44,8 @@
 2026-12-09 | 3 | misprint | smoke detector with lime LED and a curl of paper smoke | forest green, pale yellow, lime
 2026-12-09 | 4 | cutout | torn patient-file folder spilling lime strip onto steel tray | maroon, peach, lime
 2026-12-09 | 5 | misprint | gumball-style vending machine with one lime capsule in the tray | sky blue, charcoal, lime
+2026-12-10 | 1 | cutout | door chain with golden egg through the gap | cobalt, cream, lime
+2026-12-10 | 2 | misprint | torn pay envelope with one coin | tomato, cream, lime
+2026-12-10 | 3 | flash | gift box under lifted rug corner | terracotta, teal, lime
+2026-12-10 | 4 | misprint | clay tea cup under museum glass dome | plum, cream, lime
+2026-12-10 | 5 | cutout | brass ear trumpet in shirt pocket | pink, navy, lime
