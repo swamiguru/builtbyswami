@@ -184,3 +184,4 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-12-08 | Google Password Manager | Password Checkup - Chrome > More > Passwords and autofill > Google Password Manager > Checkup, or passwords.google.com > Go to Password Checkup on any browser/phone; flags compromised, reused, weak saved passwords; only covers passwords saved in Google PM (paired with DoorDash 273M breach)
 2026-12-09 | Have I Been Pwned | Notify Me - haveibeenpwned.com/NotifyMe, enter email, tick bot check, click verification link, free alerts when the address appears in a new breach; email only, no phone numbers (paired with Shivam Medisoft patient-data claim)
 2026-12-10 | Paytm | Hide Payment - Balance & History > swipe left > Hide > Yes; view via three dots > View Hidden Payments with PIN/biometrics; bank statement unchanged
+2026-12-11 | Gemini | Set Gemini history auto-delete to 3 months (default 18) at gemini.google.com

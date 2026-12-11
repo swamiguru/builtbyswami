@@ -916,3 +916,12 @@
 2026-12-10 | T | India | RBI draft would make NBFCs publish loan rates and APRs online | (MediaNama)
 2026-12-10 | T | Global | Spotify cuts about 400 jobs, with more possible in 2027 | (Spotify filing, SEC)
 2026-12-10 | T | Global | Google takes its Gemini business agent global, with Claude as an option | (Google)
+2026-12-11 | 1 | India / News / Cybersecurity | I4C fake-APK network bust, 49 arrested | That government app on WhatsApp may be the scam
+2026-12-11 | 2 | News / Privacy | Character.AI sale of platform and user chats | Character.AI wants to hand your chats to a new owner
+2026-12-11 | 4 | India / Hot Take / E-commerce | FRAI asks for Rs 1,000 quick-commerce minimum order | A Rs 1,000 minimum order won't save your kirana
+2026-12-11 | 5 | AI Workflow | Prompt to find subscription catches, pegged to Rocket Money FTC settlement | Make AI hunt for the catch before you pay
+2026-12-11 | T | India / Policy | Proposal to make telcos and platforms share fraud losses | Government weighs making telcos and platforms share fraud losses with banks
+2026-12-11 | T | India / Apps | BitChat returns to Indian app stores | BitChat is back on Indian app stores after nearly two months
+2026-12-11 | T | India / Cybersecurity | RBI SETU quantum-safe framework | RBI panel gives finance a 21-point plan for quantum-safe security
+2026-12-11 | T | Security | Government immigration systems exposed passport data | Flaws in several countries' immigration systems exposed passport data
+2026-12-11 | T | AI | Google engineer Jeff Klinger resigns over AI pace | Google engineer of 14 years quits over the pace of AI
