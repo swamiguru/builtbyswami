@@ -925,3 +925,12 @@
 2026-12-11 | T | India / Cybersecurity | RBI SETU quantum-safe framework | RBI panel gives finance a 21-point plan for quantum-safe security
 2026-12-11 | T | Security | Government immigration systems exposed passport data | Flaws in several countries' immigration systems exposed passport data
 2026-12-11 | T | AI | Google engineer Jeff Klinger resigns over AI pace | Google engineer of 14 years quits over the pace of AI
+2026-12-12 | 1 | India / Policy & Telecom | DoT 10 Dec notice: graded SIM-binding path for existing users, 31 Dec deadline unchanged | WhatsApp's SIM rule gets a soft landing for existing users (MediaNama, Inc42); carousel; new hard development vs 2 Dec
+2026-12-12 | 2 | Global / Platforms / AI | Instinct leaves WhatsApp 14 Dec, Meta Muse, UK CMA probe, India unconfirmed | Meta is boxing rival AI agents out of WhatsApp (TechCrunch, Inc42)
+2026-12-12 | 4 | India / Hot Take / Telecom AI (opinion) | IAMAI, COAI, BIF comments on TRAI draft AI guidelines; COAI wants incident reporting deleted | Telcos want TRAI's AI incident reports deleted; opinion quota (MediaNama)
+2026-12-12 | 5 | India / Myth-Buster / Cybersecurity (opinion) | SBI website defacement claim, SBI denies, MediaNama old-copy inference | A hacked-looking bank page isn't a hacked account; opinion quota (MediaNama)
+2026-12-12 | T | India / IPO / Cybersecurity | Navi DRHP discloses two medium-severity CERT-In findings, Rs 3,000 cr IPO | (MediaNama)
+2026-12-12 | T | India / Fintech | PhonePe to acquire Flipkart's lending business (new development vs 6 Dec) | (MediaNama)
+2026-12-12 | T | India / Defence Tech | Raphe mPhibr first defence-tech unicorn at $2.25B | (Inc42)
+2026-12-12 | T | Global / Social / Apps | Meta Edits Plus $4.99, Edits Cloud free 10GB | (TechCrunch)
+2026-12-12 | T | Global / AI / Browsers | Gemini in Chrome applies saved skills automatically | (TechCrunch)

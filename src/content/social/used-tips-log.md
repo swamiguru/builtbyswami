@@ -185,3 +185,4 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-12-09 | Have I Been Pwned | Notify Me - haveibeenpwned.com/NotifyMe, enter email, tick bot check, click verification link, free alerts when the address appears in a new breach; email only, no phone numbers (paired with Shivam Medisoft patient-data claim)
 2026-12-10 | Paytm | Hide Payment - Balance & History > swipe left > Hide > Yes; view via three dots > View Hidden Payments with PIN/biometrics; bank statement unchanged
 2026-12-11 | Gemini | Set Gemini history auto-delete to 3 months (default 18) at gemini.google.com
+2026-12-12 | Google Play Protect (Play Store) | Improve harmful app detection - Play Store > profile icon > Play Protect > Settings; keep Scan apps with Play Protect on; sends unknown apps to Google for checking, for apps installed from outside the Play Store (paired with the I4C fake-APK bust)

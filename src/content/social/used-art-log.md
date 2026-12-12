@@ -54,3 +54,8 @@
 2026-12-11 | 3 | flash | tear-off paper block shedding a lime sheet into a wire basket | violet, off-white, lime
 2026-12-11 | 4 | cutout | single chilli in a huge cardboard moving crate | mustard, brown, lime
 2026-12-11 | 5 | misprint | plain tin box with a spring and lime flag | navy, pink, lime
+2026-12-12 | 1 | cutout | paper parachute carrying blank SIM-sized card toward green cushion | forest green, cream, lime
+2026-12-12 | 2 | misprint | velvet rope and brass stanchions, lime ticket under the rope | burnt orange, charcoal, lime
+2026-12-12 | 3 | flash | steel sieve with lime parcel stuck, rice falling through | lilac, off-white, lime
+2026-12-12 | 4 | cutout | ledger with a page torn out, lime ribbon across the gap | teal, sand, lime
+2026-12-12 | 5 | misprint | glass shop door with magenta scribble, untouched coin stack behind | magenta, grey-blue, lime
