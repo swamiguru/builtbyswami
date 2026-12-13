@@ -934,3 +934,12 @@
 2026-12-12 | T | India / Defence Tech | Raphe mPhibr first defence-tech unicorn at $2.25B | (Inc42)
 2026-12-12 | T | Global / Social / Apps | Meta Edits Plus $4.99, Edits Cloud free 10GB | (TechCrunch)
 2026-12-12 | T | Global / AI / Browsers | Gemini in Chrome applies saved skills automatically | (TechCrunch)
+2026-12-13 | 1 | Global / News & Commentary / AI Models | GPT-6.3 Astra released 11 Dec, 3x usage, Critical cyber rating | Astra got bigger, and so did the warning label (MacRumors, OpenAI system card); carousel
+2026-12-13 | 2 | India / News & Commentary / Cybersecurity | CBI arrests three in Rs 26 crore AI-enabled fintech attack | The Rs 26 crore AI hack still needed mule accounts (Inc42, Tribune)
+2026-12-13 | 4 | Global / Hot Take / Apps (opinion) | WhatsApp original-quality media behind WhatsApp Plus, Android beta | Rs 79 to send your own photo properly (Beebom); opinion quota
+2026-12-13 | 5 | India / Myth-Buster / Privacy (opinion) | Kiddopia (Paper Boat Apps, Nazara) cloud breach disclosed 11 Dec | Contained doesn't mean your data is safe (Inc42); opinion quota; carousel
+2026-12-13 | T | India / Cybersecurity | Kerala student held over sale of stolen SBI data | (Madhyamam)
+2026-12-13 | T | India / Phones | iQOO 16 series India launch 7 Jan, official | (Business Today)
+2026-12-13 | T | India / Phones | Vivo V80 FE India launch 17 Dec, official | (Beebom)
+2026-12-13 | T | Global / AI / China | DeepSeek reportedly targets $250B Shanghai IPO valuation | (SCMP)
+2026-12-13 | T | Global / Chips / China | Huawei says Ascend shipments passed 1 million in 2026 | (Briefs)
