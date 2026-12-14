@@ -943,3 +943,12 @@
 2026-12-13 | T | India / Phones | Vivo V80 FE India launch 17 Dec, official | (Beebom)
 2026-12-13 | T | Global / AI / China | DeepSeek reportedly targets $250B Shanghai IPO valuation | (SCMP)
 2026-12-13 | T | Global / Chips / China | Huawei says Ascend shipments passed 1 million in 2026 | (Briefs)
+2026-12-14 | 1 | India / News | Modi meets Apple's Tim Cook and Google's Sundar Pichai in Miami before G20 | Modi met Cook and Pichai. No new money was announced.
+2026-12-14 | 2 | AI / Cybersecurity | Australia's Albanese asks Anthropic, OpenAI, Google for model access against AI hacking | Australia wants AI labs helping the defenders
+2026-12-14 | 4 | India / Hot take / Hardware (opinion) | Midwest Energy rare earth permanent magnet plant near Hyderabad | India's first magnet plant is a start, not independence
+2026-12-14 | 5 | India / Comparison / AI | ChatGPT Go vs Google AI Plus at Rs 399 as free Go years renew | ChatGPT Go or Google AI Plus at Rs 399?
+2026-12-14 | T | India / Cybercrime | Delhi Police arrest 41 in Rs 84 crore NBFC cyber fraud | (Webindia123)
+2026-12-14 | T | India / Semiconductor | CUMI and Infineon silicon carbide wafer plant | (Semiconductor Today)
+2026-12-14 | T | Global / AI / Business | OpenAI November enterprise sales missed target by 42 percent | (TechCrunch, WSJ)
+2026-12-14 | T | Global / AI | Google reportedly pauses work with Mercor | (TechCrunch, Forbes)
+2026-12-14 | T | Global / Hardware / Deals | Samsung to acquire Modexus Solutions for about $14.5B | (Samsung Newsroom)

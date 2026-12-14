@@ -64,3 +64,8 @@
 2026-12-13 | 3 | flash | card-index drawer, hand lifting the lime card | violet, off-white, lime
 2026-12-13 | 4 | misprint | seascape print squeezed through mangle with lime crank | teal, peach, lime
 2026-12-13 | 5 | cutout | watering can with lime tape patch in a spread puddle | mustard, charcoal, lime
+2026-12-14 | 1 | flash | capped fountain pen with ribbon | cobalt, off-white, lime
+2026-12-14 | 2 | cutout | coiled fire hose and lit match | tomato, cream, lime
+2026-12-14 | 3 | misprint | fingerprint in modelling clay | violet, peach, lime
+2026-12-14 | 4 | flash | horseshoe magnet and paper clips | oxblood, putty, lime
+2026-12-14 | 5 | misprint | two ice cream cones | bubblegum pink, ink, lime
