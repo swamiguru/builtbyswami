@@ -188,3 +188,4 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-12-12 | Google Play Protect (Play Store) | Improve harmful app detection - Play Store > profile icon > Play Protect > Settings; keep Scan apps with Play Protect on; sends unknown apps to Google for checking, for apps installed from outside the Play Store (paired with the I4C fake-APK bust)
 2026-12-13 | Truecaller | Unlist your number - Settings > Privacy Center > Deactivate, then truecaller.com/unlisting; up to 24h
 2026-12-14 | Amazon | add a passkey from Login & security so you stop typing your password (old password still works)
+2026-12-15 | AirSewa | escalate a cancelled-flight refund complaint with a tracked grievance number

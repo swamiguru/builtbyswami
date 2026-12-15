@@ -69,3 +69,7 @@
 2026-12-14 | 3 | misprint | fingerprint in modelling clay | violet, peach, lime
 2026-12-14 | 4 | flash | horseshoe magnet and paper clips | oxblood, putty, lime
 2026-12-14 | 5 | misprint | two ice cream cones | bubblegum pink, ink, lime
+2026-12-15 | 1 | cutout | paper aeroplanes and cotton cloud | cobalt, cream, lime
+2026-12-15 | 2 | flash | gloved hand, envelope at letterbox | violet, ivory, lime
+2026-12-15 | 3 | misprint | butterfly net catching folded note | tomato, cream, lime
+2026-12-15 | 4 | cutout | three hats on a hat stand | teal, paper, lime

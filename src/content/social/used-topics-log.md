@@ -952,3 +952,12 @@
 2026-12-14 | T | Global / AI / Business | OpenAI November enterprise sales missed target by 42 percent | (TechCrunch, WSJ)
 2026-12-14 | T | Global / AI | Google reportedly pauses work with Mercor | (TechCrunch, Forbes)
 2026-12-14 | T | Global / Hardware / Deals | Samsung to acquire Modexus Solutions for about $14.5B | (Samsung Newsroom)
+2026-12-15 | 1 | India / News / Big Tech outage | IndiGo cancels 287 flights after Microsoft Azure outage; DGCA 10 Dec advisory | IndiGo cancels 287 flights after a Microsoft cloud outage (Business Standard, MediaNama)
+2026-12-15 | 2 | Global / AI Update / Assistants | Google free Gemini agent launch, not in India yet; Gemini Live upgrade | Google launches a free Gemini agent, without India for now (Google)
+2026-12-15 | 4 | Global / Hot Take / Creator Economy (opinion) | YouTube Dynamic thumbnails | Three thumbnails won't rescue a weak video; opinion quota
+2026-12-15 | 5 | India / Community Poll / Travel | ixigo to acquire control of Yatra, up to Rs 1,408 crore | Poll: where do you book flights
+2026-12-15 | T | India / Chips / AI | NVIDIA up to 14% of L&T AI infra arm for Rs 219 crore | (Inc42)
+2026-12-15 | T | India / Creator Economy / Legal | Bombay HC restrains mCaffeine from using Sony Music in promos | (Inc42)
+2026-12-15 | T | India / AI | ElevenLabs opens India office in Bengaluru | (Inc42)
+2026-12-15 | T | Global / AI / China | DeepSeek new open model trained on Huawei and Nvidia chips | (SCMP)
+2026-12-15 | T | Global / Social | Threads Friends list up to 50 people | (TechCrunch)
