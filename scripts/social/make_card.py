@@ -407,13 +407,13 @@ def _tighten_illustration(path, margin_frac=0.12, thresh=28):
 # in a feed, and the site's own inverted blocks and share card are midnight.
 MIDNIGHT = (19, 18, 24)     # #131218  ink         the card ground (D7)
 PANEL    = (37, 36, 45)     # #25242D  one step up  panels and icon tiles
-ORANGE   = (205, 224, 99)   # #CDE063  lime         fills, rules, large type (name kept)
-ORANGE_LT= (205, 224, 99)   # #CDE063  lime         accent text on ink
+ORANGE   = (185, 210, 53)   # #B9D235  lime         fills, rules, large type (name kept)
+ORANGE_LT= (185, 210, 53)   # #B9D235  lime         accent text on ink
 PAPER    = (246, 243, 234)  # #F6F3EA
 AMBER    = (227, 197, 138)  # #E3C58A  phosphor, the mark's ring and dot
-MUSTARD  = (245, 192, 74)   # #F5C04A  Fine Print yellow
+MUSTARD  = (185, 210, 53)   # lime (name kept; the site is one colour since 19 Dec 2026)
 MUTED    = (185, 180, 196)  # #B9B4C4  muted on ink
-TEAL     = (25, 195, 174)   # #19C3AE  Known Issue teal
+TEAL     = (185, 210, 53)   # lime (name kept; the site is one colour since 19 Dec 2026)
 DEEP     = (19, 18, 24)     # text sitting on a lime fill
 
 # Small orange text on midnight is about 3:1 - under the readable line. Use
@@ -497,7 +497,7 @@ def mark(draw, x, y, size):
     """The Long Press mark (D7): lime tile, ink ring at 28%, ink right arc, ink dot.
     Press and hold. Same shape as the site header and favicon."""
     INK = (19, 18, 24)
-    RING_ON_TILE = (161, 175, 59)   # ink at 28% over lime
+    RING_ON_TILE = (139, 156, 45)   # ink at 28% over lime #B9D235
     draw.rounded_rectangle((x, y, x + size, y + size), radius=int(size * 0.26), fill=ORANGE)
     cx, cy = x + size / 2.0, y + size / 2.0
     rr = size * 0.27
@@ -598,7 +598,7 @@ def make(pillar, hook, sub, out, mode, icon=None):
     img = Image.new("RGBA", (W, H), BG + (255,))
     d = ImageDraw.Draw(img)
     # subtle top accent bar
-    d.rectangle((0, 0, W, 4), fill=CYAN); d.rectangle((0, 4, W, 8), fill=TEAL); d.rectangle((0, 8, W, 12), fill=MUSTARD)
+    d.rectangle((0, 0, W, 12), fill=CYAN)
     margin = 80
     # pill tag
     pill_font = font(30, "SemiBold")
