@@ -563,12 +563,12 @@ export default function About() {
             <div className="space-y-6">
               <div className="flex items-center gap-4">
                 <img
-                  src="/swami-guru.jpg"
+                  src="/assets/aistudio/8DC4D397-E0F6-4F14-A82F-243FC9EB4E6D_2f7286ee.jpeg"
                   alt="Swami Guru"
                   width={400}
                   height={400}
                   loading="eager"
-                  className="w-[72px] h-[72px] rounded-full object-cover shadow-sm ring-2 ring-m3-primary/25 shrink-0"
+                  className="w-[72px] h-[72px] rounded-full object-cover object-top shadow-sm ring-2 ring-m3-primary/25 shrink-0"
                 />
                 <div className="min-w-0">
                   <h1 className="display text-xl md:text-2xl font-extrabold tracking-tight text-m3-on-secondary-container leading-none">

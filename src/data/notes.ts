@@ -19,6 +19,9 @@ export interface Note {
   date: string; // ISO
   readMinutes: number;
   tag: string;
+  coverImage?: string;
+  coverAlt?: string;
+  coverFit?: "cover" | "contain";
   videoUrl?: string;
   ctaUrl?: string;
   ctaLabel?: string;
@@ -34,6 +37,9 @@ export const NOTES: Note[] = [
     date: "2026-12-26",
     readMinutes: 6,
     tag: "Build-in-public",
+    coverImage: "/notes/personal-assistant/hero_personal_assistant.svg",
+    coverAlt: "Illustration showing notification overload transformed into a calm daily brief",
+    coverFit: "contain",
     ctaUrl: "/work-with-me",
     ctaLabel: "Collaborate with me",
     content: personalAssistantPost,
@@ -68,6 +74,9 @@ export const NOTES: Note[] = [
     date: "2026-08-11",
     readMinutes: 5,
     tag: "Build-in-public",
+    coverImage: "/builds/adda.webp",
+    coverAlt: "Adda web app showing city songs, sky backdrop, and local clock",
+    coverFit: "cover",
     ctaUrl: "https://adda.builtbyswami.com",
     ctaLabel: "Open Adda",
     content: addaPost,
@@ -81,6 +90,9 @@ export const NOTES: Note[] = [
     date: "2026-07-23",
     readMinutes: 5,
     tag: "Build-in-public",
+    coverImage: "/notes/why-i-built-builtbyswami-from-scratch/architecture-overview.png",
+    coverAlt: "Architecture overview diagram of builtbyswami.com",
+    coverFit: "contain",
     ctaUrl: "https://builtbyswami.beehiiv.com/",
     ctaLabel: "Subscribe to Builtbyswami Weekly",
     content: builtBySwamiOriginPost,
@@ -93,6 +105,9 @@ export const NOTES: Note[] = [
     date: "2026-07-12",
     readMinutes: 4,
     tag: "Build-in-public",
+    coverImage: "/builds/taskmanager.webp",
+    coverAlt: "Task manager Android app built in a 24-hour sprint",
+    coverFit: "cover",
     videoUrl: "https://www.youtube.com/@builtbyswami",
     content: sprintPost,
   },
@@ -104,6 +119,9 @@ export const NOTES: Note[] = [
     date: "2026-07-13",
     readMinutes: 4,
     tag: "Build-in-public",
+    coverImage: "/builds/freewordtool.webp",
+    coverAlt: "Free Word Tool browser-based text analysis workspace",
+    coverFit: "cover",
     ctaUrl: "https://www.freewordtool.com/",
     ctaLabel: "Try Free Word Tool",
     content: freeWordToolPost,
@@ -121,6 +139,31 @@ export const NOTES_SORTED: Note[] = [...NOTES].sort((a, b) =>
 
 export const getLatestNotes = (n = 3): Note[] =>
   [...NOTES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+
+export const TOTAL_NOTES_READ_MINUTES: number = NOTES.reduce(
+  (sum, note) => sum + note.readMinutes,
+  0
+);
+
+/**
+ * Extracts clean top-level markdown section headings (`## ...`) from a note's
+ * body so cards and typographic cover plates can preview real essay structure
+ * without duplicating copy by hand.
+ */
+export const extractNoteSections = (markdown: string, limit = 3): string[] => {
+  const sections: string[] = [];
+  for (const line of markdown.split("\n")) {
+    const match = line.match(/^##\s+(.+)$/);
+    if (!match) continue;
+    const clean = match[1]
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[*_`~]/g, "")
+      .trim();
+    if (clean) sections.push(clean);
+    if (sections.length >= limit) break;
+  }
+  return sections;
+};
 
 export interface NoteTagCount {
   tag: string;
@@ -142,4 +185,11 @@ export const formatNoteDate = (iso: string): string =>
     year: "numeric",
     month: "short",
     day: "numeric",
+  });
+
+export const formatShortNoteDate = (iso: string): string =>
+  new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "2-digit",
   });

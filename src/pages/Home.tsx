@@ -21,7 +21,12 @@ import {
   X,
 } from "lucide-react";
 import { trackCta } from "../lib/analytics";
-import { getLatestNotes, formatNoteDate } from "../data/notes";
+import {
+  NOTES_SORTED,
+  extractNoteSections,
+  formatNoteDate,
+  getLatestNotes,
+} from "../data/notes";
 import {
   CAL_LINK,
   CASE_STUDY_STATS,
@@ -43,6 +48,7 @@ import HomeTestimonials from "../components/HomeTestimonials";
 import ProofWaveDiagram from "../components/ProofWaveDiagram";
 import CrossFunctionalHub from "../components/CrossFunctionalHub";
 import RingingPhoneIcon from "../components/RingingPhoneIcon";
+import NoteCoverVisual from "../components/NoteCoverVisual";
 import { usePageSeo } from "../hooks/usePageSeo";
 
 const HOUSES = ["Condé Nast", "Newsweek", "Metro World News"];
@@ -189,6 +195,10 @@ export default function Home() {
     scrollToSection("offers");
   };
 
+  const latestNotes = getLatestNotes(4);
+  const [leadNote, ...companionNotes] = latestNotes;
+  const leadSections = leadNote ? extractNoteSections(leadNote.content, 2) : [];
+
   return (
     <div className="min-h-screen md:py-5 md:px-8 selection:bg-m3-primary selection:text-m3-on-primary">
       <div className="max-w-[1100px] mx-auto min-h-[90vh] flex flex-col relative liquid-glass-shell rounded-m3-xl md:rounded-[32px] overflow-x-clip">
@@ -226,9 +236,9 @@ export default function Home() {
               {/* Top availability status badge */}
               <div className="flex flex-wrap items-center gap-2 mb-3.5 md:mb-4">
                 <img
-                  src="/swami-guru-desk.webp"
+                  src="/assets/aistudio/8DC4D397-E0F6-4F14-A82F-243FC9EB4E6D_2f7286ee.jpeg"
                   alt="Swami Guru"
-                  className="md:hidden w-10 h-10 rounded-2xl object-cover border border-white/80 shadow-xs shrink-0 bg-m3-on-surface"
+                  className="md:hidden w-10 h-10 rounded-2xl object-cover object-top border border-white/80 shadow-xs shrink-0 bg-m3-on-surface"
                 />
                 <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-m3-on-surface-variant liquid-glass-pill rounded-m3-full px-3 py-1.5 whitespace-nowrap">
                   <span className="relative flex w-1.5 h-1.5">
@@ -348,28 +358,30 @@ export default function Home() {
             >
               <TiltCard
                 max={4}
-                className="relative aspect-[4/4.2] rounded-[28px] md:rounded-[34px] overflow-hidden border border-white/60 shadow-2xl bg-m3-on-surface ring-1 ring-m3-primary/10 animate-[pulse-glow_4s_ease-in-out_infinite] motion-reduce:animate-none"
+                className="relative flex flex-col rounded-[28px] md:rounded-[34px] overflow-hidden border border-white/60 shadow-2xl bg-m3-on-surface ring-1 ring-m3-primary/10 animate-[pulse-glow_4s_ease-in-out_infinite] motion-reduce:animate-none"
               >
-                <img
-                  src="/swami-guru-desk.webp"
-                  alt="Swami Guru at his desk"
-                  loading="eager"
-                  className="w-full h-full object-cover object-top grayscale contrast-110"
-                />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-m3-primary mix-blend-color opacity-20 pointer-events-none"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute top-0 inset-x-0 flex items-center gap-2 px-3.5 py-2 bg-black/35 backdrop-blur-xl border-b border-white/15 pointer-events-none"
+                  className="shrink-0 flex items-center gap-2 px-4 py-2.5 bg-[#161E24] border-b border-white/12 pointer-events-none"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
                   <span className="w-2 h-2 rounded-full bg-[#febc2e]" />
                   <span className="w-2 h-2 rounded-full bg-[#28c840]" />
                   <span className="font-mono text-[10px] text-white/80 ml-1 tracking-wide">
-                    swami.webp &mdash; online
+                    swami.jpg &mdash; online
                   </span>
+                </div>
+                <div className="relative aspect-[4/4.15] w-full overflow-hidden">
+                  <img
+                    src="/assets/aistudio/8DC4D397-E0F6-4F14-A82F-243FC9EB4E6D_2f7286ee.jpeg"
+                    alt="Swami Guru headshot"
+                    loading="eager"
+                    className="w-full h-full object-cover object-top contrast-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-m3-primary mix-blend-color opacity-15 pointer-events-none"
+                  />
                 </div>
               </TiltCard>
             </motion.div>
@@ -724,11 +736,139 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 06 — Closing Booking CTA (directly after Fit, with bounce-and-shake nudge) */}
+        {/* 06 — Recent Notes (Prominent Editorial Showcase above Closing Booking CTA) */}
+        <section
+          id="notes"
+          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-12 md:py-16 bg-gradient-to-br from-m3-surface-variant/85 via-white/75 to-m3-primary-container/15 border-b border-white/75"
+        >
+          <div className="max-w-6xl mx-auto">
+            <Reveal
+              y={16}
+              className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 md:mb-9"
+            >
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary mb-2">
+                  <span className="font-mono tabular-nums opacity-70">06</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Recent notes</span>
+                </div>
+                <h2 className="serif text-2xl sm:text-3xl md:text-[2.15rem] font-medium tracking-tight text-m3-on-surface leading-[1.15] text-balance">
+                  Field notes from building and shipping
+                </h2>
+                <p className="mt-2 text-sm md:text-[15px] font-medium text-m3-on-surface-variant leading-relaxed">
+                  Architecture decisions, AI workflows, and platform lessons
+                  written while the work is still fresh.
+                </p>
+              </div>
+
+              <Link
+                to="/notes"
+                className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-m3-full liquid-glass-pill font-display font-bold text-xs sm:text-[13px] text-m3-on-surface hover:text-m3-primary transition-all whitespace-nowrap shrink-0 self-start md:self-auto"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-m3-primary shrink-0" />
+                <span>Browse all {NOTES_SORTED.length} notes</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
+              </Link>
+            </Reveal>
+
+            {leadNote && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-stretch">
+                {/* Lead Feature Note */}
+                <Reveal index={0} y={16} className="lg:col-span-7 flex">
+                  <Link
+                    to={`/notes/${leadNote.slug}`}
+                    className="group liquid-glass-card rounded-[24px] overflow-hidden flex flex-col justify-between w-full hover:ring-1 hover:ring-m3-primary/35 hover:-translate-y-0.5 transition-all"
+                  >
+                    <div>
+                      <NoteCoverVisual
+                        note={leadNote}
+                        issueNumber={NOTES_SORTED.length}
+                        aspectClass="aspect-[16/9]"
+                      />
+                      <div className="p-5 sm:p-6 md:p-7">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-m3-on-surface-variant mb-2.5">
+                          <span className="font-bold text-m3-primary">Latest</span>
+                          <span aria-hidden="true" className="opacity-50">·</span>
+                          <span className="text-m3-primary">{leadNote.tag}</span>
+                          <span aria-hidden="true" className="opacity-50">·</span>
+                          <span className="font-mono text-[11px] tabular-nums">
+                            {formatNoteDate(leadNote.date)}
+                          </span>
+                          <span aria-hidden="true" className="opacity-50">·</span>
+                          <span className="font-mono text-[11px] tabular-nums">
+                            {leadNote.readMinutes} min read
+                          </span>
+                        </div>
+                        <h3 className="serif text-xl sm:text-2xl md:text-[1.6rem] font-medium tracking-tight text-m3-on-surface leading-[1.2] text-balance group-hover:text-m3-primary transition-colors">
+                          {leadNote.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-m3-on-surface-variant font-medium line-clamp-3">
+                          {leadNote.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-5 sm:px-6 md:px-7 pb-5 sm:pb-6 md:pb-7 pt-3 border-t border-m3-outline/10 flex flex-wrap items-center justify-between gap-3">
+                      {leadSections.length > 0 ? (
+                        <span className="text-[11.5px] font-medium text-m3-on-surface-variant/85 line-clamp-1 max-w-md">
+                          {leadSections.join(" · ")}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-display font-bold text-m3-primary whitespace-nowrap shrink-0">
+                        Read full note
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+
+                {/* Companion Recent Trio */}
+                <div className="lg:col-span-5 flex flex-col gap-3.5">
+                  {companionNotes.map((note, idx) => (
+                    <Reveal key={note.slug} index={idx + 1} y={14} className="flex-1 flex">
+                      <Link
+                        to={`/notes/${note.slug}`}
+                        className="group liquid-glass-card rounded-[20px] p-4 sm:p-5 flex flex-col justify-between w-full hover:ring-1 hover:ring-m3-primary/35 hover:-translate-y-0.5 transition-all"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-m3-on-surface-variant mb-1.5">
+                            <span className="text-m3-primary font-bold">{note.tag}</span>
+                            <span aria-hidden="true" className="opacity-50">·</span>
+                            <span className="font-mono tabular-nums">
+                              {formatNoteDate(note.date)}
+                            </span>
+                            <span aria-hidden="true" className="opacity-50">·</span>
+                            <span className="font-mono tabular-nums">
+                              {note.readMinutes} min
+                            </span>
+                          </div>
+                          <h3 className="font-display text-[15px] sm:text-base font-extrabold tracking-tight text-m3-on-surface leading-snug group-hover:text-m3-primary transition-colors">
+                            {note.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-m3-on-surface-variant font-medium line-clamp-2">
+                            {note.description}
+                          </p>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-m3-primary">
+                          Read note{" "}
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* 07 — Closing Booking CTA (with bounce-and-shake nudge & animated phone icon) */}
         <section
           id="book"
           ref={bottomBookingRef}
-          className="scroll-mt-24 relative overflow-hidden px-5 sm:px-6 md:px-14 py-12 md:py-16 liquid-glass-primary text-m3-on-primary border-b border-white/15"
+          className="scroll-mt-24 relative overflow-hidden px-5 sm:px-6 md:px-14 py-12 md:py-16 liquid-glass-primary text-m3-on-primary"
         >
           <div
             aria-hidden="true"
@@ -736,7 +876,7 @@ export default function Home() {
           />
           <Reveal y={18} className="relative z-10 max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-m3-primary-container mb-2">
-              <span className="font-mono tabular-nums opacity-75">06</span>
+              <span className="font-mono tabular-nums opacity-75">07</span>
               <span aria-hidden="true">·</span>
               <span>Start a conversation</span>
             </div>
@@ -790,63 +930,6 @@ export default function Home() {
               </Link>
             </div>
           </Reveal>
-        </section>
-
-        {/* 07 — Compact Recent Notes Strip */}
-        <section
-          id="notes"
-          className="scroll-mt-24 px-5 sm:px-6 md:px-14 py-8 md:py-10 bg-gradient-to-b from-white/55 via-m3-surface/70 to-m3-surface-variant/30"
-        >
-          <div className="max-w-6xl mx-auto">
-            <Reveal y={14} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-5">
-              <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-[10px] liquid-glass-tint text-m3-on-primary-container flex items-center justify-center shrink-0">
-                  <BookOpen className="w-3.5 h-3.5" />
-                </span>
-                <span className="flex items-baseline gap-2">
-                  <span className="font-mono text-xs font-bold text-m3-on-surface-variant/60 tabular-nums">
-                    07
-                  </span>
-                  <span className="font-display text-sm font-extrabold tracking-wide text-m3-on-surface">
-                    Recent notes
-                  </span>
-                </span>
-              </div>
-              <Link
-                to="/notes"
-                className="inline-flex items-center gap-1 min-h-[44px] text-xs font-bold text-m3-on-surface-variant hover:text-m3-primary transition-colors"
-              >
-                All notes <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </Reveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {getLatestNotes(3).map((note, idx) => (
-                <Reveal key={note.slug} index={idx} y={14} className="h-full">
-                  <Link
-                    to={`/notes/${note.slug}`}
-                    className="group liquid-glass-card rounded-[20px] p-4 sm:p-5 flex flex-col justify-between h-full hover:ring-1 hover:ring-m3-primary/30 hover:-translate-y-0.5 transition-all"
-                  >
-                    <div>
-                      <div className="text-[11px] font-semibold text-m3-primary mb-1.5">
-                        {note.tag} · {note.readMinutes} min · {formatNoteDate(note.date)}
-                      </div>
-                      <h3 className="font-display text-[15px] font-extrabold tracking-tight text-m3-on-surface leading-snug group-hover:text-m3-primary transition-colors">
-                        {note.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-m3-on-surface-variant font-medium line-clamp-2">
-                        {note.description}
-                      </p>
-                    </div>
-                    <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-bold text-m3-primary">
-                      Read note{" "}
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
         </section>
 
         <SiteFooter />
