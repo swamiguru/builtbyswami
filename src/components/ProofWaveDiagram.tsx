@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from "motion/react";
 interface WaveStep {
   wave: string;
   title: string;
-  timeLabel: string;
+  timeLabel?: string;
   barWidth: string;
   barClass: string;
   highlight?: string;
@@ -28,7 +28,6 @@ const WAVES: WaveStep[] = [
   {
     wave: "Wave 02",
     title: "Friction Audit & Standardisation",
-    timeLabel: "~75% time",
     barWidth: "75%",
     barClass: "bg-teal-500/75",
     detail:
@@ -99,13 +98,15 @@ export default function ProofWaveDiagram() {
                   style={{ width: step.barWidth, transformOrigin: "left center" }}
                   className={`h-5 rounded-lg ${step.barClass} flex items-center justify-end pr-2.5`}
                 >
-                  <span
-                    className={`font-mono text-[10.5px] font-bold tabular-nums whitespace-nowrap ${
-                      idx === 2 ? "text-slate-950" : "text-white"
-                    }`}
-                  >
-                    {step.timeLabel}
-                  </span>
+                  {step.timeLabel && (
+                    <span
+                      className={`font-mono text-[10.5px] font-bold tabular-nums whitespace-nowrap ${
+                        idx === 2 ? "text-slate-950" : "text-white"
+                      }`}
+                    >
+                      {step.timeLabel}
+                    </span>
+                  )}
                 </motion.div>
                 {step.highlight && (
                   <span className="ml-2.5 font-mono text-[10.5px] font-bold text-m3-primary-container whitespace-nowrap tabular-nums">
