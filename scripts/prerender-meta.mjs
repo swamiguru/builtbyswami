@@ -22,6 +22,12 @@ const template = readFileSync(join(DIST, "index.html"), "utf8");
 
 const NOTES = [
   {
+    slug: "proactive-personal-ai-assistant",
+    title: "Building My Own Proactive Personal AI Assistant (Inspired by Duet & Muse)",
+    description:
+      "How I built a proactive personal assistant with Kotlin, Jetpack Compose, FastAPI, and Gemini on Google Cloud Run to unify Gmail, Calendar, and SMS into one calm daily brief.",
+  },
+  {
     slug: "what-got-faster-and-what-didnt",
     title: "What got faster when I started building with AI, and what didn't",
     description:

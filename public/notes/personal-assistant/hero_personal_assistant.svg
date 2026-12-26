@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F8F2"/>
+      <stop offset="100%" stop-color="#E9EDE1"/>
+    </linearGradient>
+    <linearGradient id="oliveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A5E31"/>
+      <stop offset="100%" stop-color="#264B1E"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#1A1C18" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="150" cy="110" r="180" fill="#CBEBBD" opacity="0.35"/>
+  <circle cx="1060" cy="520" r="220" fill="#BCEBEE" opacity="0.3"/>
+
+  <!-- Header Badge -->
+  <rect x="64" y="52" width="250" height="34" rx="17" fill="#CBEBBD"/>
+  <text x="189" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#0F270B" letter-spacing="0.8">INSPIRED BY DUET &amp; MUSE</text>
+
+  <!-- Title -->
+  <text x="64" y="132" font-size="38" font-weight="800" fill="#1A1C18">From Notification Noise</text>
+  <text x="64" y="178" font-size="38" font-weight="800" fill="#3A5E31">to Calm Executive Clarity</text>
+  <text x="64" y="216" font-size="17" fill="#43483F">Unifying Gmail, Google Calendar, and SMS/Messages into one proactive assistant.</text>
+
+  <!-- Left: Noisy Inputs -->
+  <g transform="translate(64, 265)" filter="url(#shadow)">
+    <rect width="260" height="66" rx="16" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1"/>
+    <circle cx="34" cy="33" r="16" fill="#FCE8E6"/>
+    <text x="34" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#BA1A1A">M</text>
+    <text x="64" y="28" font-size="14" font-weight="700" fill="#1A1C18">Gmail Threads</text>
+    <text x="64" y="48" font-size="12" fill="#43483F">Invoices, invites, follow-ups</text>
+  </g>
+
+  <g transform="translate(64, 349)" filter="url(#shadow)">
+    <rect width="260" height="66" rx="16" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1"/>
+    <circle cx="34" cy="33" r="16" fill="#E8F0FE"/>
+    <text x="34" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1A73E8">31</text>
+    <text x="64" y="28" font-size="14" font-weight="700" fill="#1A1C18">Google Calendar</text>
+    <text x="64" y="48" font-size="12" fill="#43483F">Meetings, conflicts, birthdays</text>
+  </g>
+
+  <g transform="translate(64, 433)" filter="url(#shadow)">
+    <rect width="260" height="66" rx="16" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1"/>
+    <circle cx="34" cy="33" r="16" fill="#E6F4EA"/>
+    <text x="34" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#3A5E31">SMS</text>
+    <text x="64" y="28" font-size="14" font-weight="700" fill="#1A1C18">Android Messages</text>
+    <text x="64" y="48" font-size="12" fill="#43483F">Order IDs, UPI debits, texts</text>
+  </g>
+
+  <!-- Flow Arrows Left -> Center -->
+  <path d="M 338 298 C 395 298, 405 382, 455 382" fill="none" stroke="#73796E" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M 338 382 L 455 382" fill="none" stroke="#3A5E31" stroke-width="2.5"/>
+  <path d="M 338 466 C 395 466, 405 382, 455 382" fill="none" stroke="#73796E" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <!-- Center: AI Brain -->
+  <g transform="translate(465, 290)" filter="url(#shadow)">
+    <rect width="230" height="184" rx="24" fill="url(#oliveGrad)"/>
+    <text x="115" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#CBEBBD" letter-spacing="1">FASTAPI + GEMINI</text>
+    <text x="115" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">Proactive Brain</text>
+    <rect x="24" y="100" width="182" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="115" y="117" text-anchor="middle" font-size="12" fill="#F7F8F2">Noise &amp; OTP Suppression</text>
+    <rect x="24" y="134" width="182" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="115" y="151" text-anchor="middle" font-size="12" fill="#F7F8F2">Cross-Channel Linking</text>
+  </g>
+
+  <!-- Flow Arrow Center -> Right -->
+  <path d="M 705 382 L 765 382" fill="none" stroke="#3A5E31" stroke-width="3"/>
+  <polygon points="765,375 779,382 765,389" fill="#3A5E31"/>
+
+  <!-- Right: Calm Output Card (Phone Brief) -->
+  <g transform="translate(790, 120)" filter="url(#shadow)">
+    <rect width="346" height="445" rx="30" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1.5"/>
+    <rect x="16" y="16" width="314" height="413" rx="22" fill="#F7F8F2"/>
+
+    <!-- App Top Bar -->
+    <text x="36" y="54" font-size="22" font-weight="800" fill="#1A1C18">Today</text>
+    <rect x="236" y="34" width="76" height="26" rx="13" fill="#CBEBBD"/>
+    <text x="274" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#0F270B">8:00 AM</text>
+
+    <!-- Executive Brief Card -->
+    <rect x="32" y="76" width="282" height="128" rx="18" fill="#E9EDE1"/>
+    <text x="48" y="102" font-size="13" font-weight="800" fill="#3A5E31">EXECUTIVE BRIEF</text>
+    <text x="48" y="126" font-size="12.5" fill="#1A1C18">• Focus: Reply to Alex on 5 PM sync</text>
+    <text x="48" y="148" font-size="12.5" fill="#1A1C18">• Schedule: 2 meetings, 1 free slot</text>
+    <text x="48" y="170" font-size="12.5" fill="#1A1C18">• Activity: ₹1,450 spend (3 UPIs)</text>
+    <text x="48" y="190" font-size="11" fill="#43483F">14 routine alerts quietly batched</text>
+
+    <!-- Action Card 1 -->
+    <rect x="32" y="218" width="282" height="106" rx="18" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1"/>
+    <text x="48" y="244" font-size="14" font-weight="700" fill="#1A1C18">Order #CP007847276</text>
+    <text x="48" y="264" font-size="12" fill="#43483F">SMS linked to Gmail invoice — arrives today</text>
+    <rect x="48" y="280" width="94" height="28" rx="14" fill="#3A5E31"/>
+    <text x="95" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Mark Done</text>
+    <rect x="150" y="280" width="102" height="28" rx="14" fill="#D7E7CD"/>
+    <text x="201" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#131F0E">Ask Assistant</text>
+
+    <!-- Action Card 2 -->
+    <rect x="32" y="338" width="282" height="74" rx="18" fill="#FFFFFF" stroke="#C3C8BC" stroke-width="1"/>
+    <text x="48" y="364" font-size="14" font-weight="700" fill="#1A1C18">Alex is checking on 5 PM</text>
+    <text x="48" y="384" font-size="12" fill="#3A5E31">1-tap Draft Reply ready • Calendar is free</text>
+  </g>
+</svg>

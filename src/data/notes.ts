@@ -10,6 +10,7 @@ import builtBySwamiOriginPost from "../content/notes/why-i-built-builtbyswami-fr
 import addaPost from "../content/notes/adda-a-product-with-no-job.md?raw";
 import cmsMigrationPost from "../content/notes/what-a-cms-migration-actually-costs.md?raw";
 import whatGotFasterPost from "../content/notes/what-got-faster-and-what-didnt.md?raw";
+import personalAssistantPost from "../content/notes/proactive-personal-ai-assistant.md?raw";
 
 export interface Note {
   slug: string;
@@ -25,6 +26,18 @@ export interface Note {
 }
 
 export const NOTES: Note[] = [
+  {
+    slug: "proactive-personal-ai-assistant",
+    title: "Building My Own Proactive Personal AI Assistant (Inspired by Duet & Muse)",
+    description:
+      "How I built a proactive personal assistant with Kotlin, Jetpack Compose, FastAPI, and Gemini on Google Cloud Run to unify Gmail, Calendar, and SMS into one calm daily brief.",
+    date: "2026-12-26",
+    readMinutes: 6,
+    tag: "Build-in-public",
+    ctaUrl: "/work-with-me",
+    ctaLabel: "Collaborate with me",
+    content: personalAssistantPost,
+  },
   {
     slug: "what-got-faster-and-what-didnt",
     title: "What got faster when I started building with AI, and what didn't",

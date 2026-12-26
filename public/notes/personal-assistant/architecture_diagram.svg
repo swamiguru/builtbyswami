@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1A1C18" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3A5E31"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#386569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="680" fill="#F7F8F2"/>
+
+  <!-- Title -->
+  <text x="56" y="54" font-size="26" font-weight="800" fill="#1A1C18">System Architecture: Thin Android Client + Cloud Run AI Brain</text>
+  <text x="56" y="80" font-size="15" fill="#43483F">Real-time notification ingestion, scheduled cross-channel triage, and proactive push delivery.</text>
+
+  <!-- Column 1: Android Client -->
+  <rect x="48" y="112" width="320" height="516" rx="24" fill="#E9EDE1" stroke="#C3C8BC" stroke-width="1.5"/>
+  <text x="208" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#3A5E31" letter-spacing="0.5">ANDROID CLIENT (KOTLIN + COMPOSE)</text>
+
+  <g transform="translate(72, 174)" filter="url(#cardShadow)">
+    <rect width="272" height="92" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">NotificationListenerService</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">Captures Google Messages / SMS</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">5-min dedup + direct-reply cache</text>
+  </g>
+
+  <g transform="translate(72, 286)" filter="url(#cardShadow)">
+    <rect width="272" height="124" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">4-Tab Material 3 App</text>
+    <text x="18" y="54" font-size="12" fill="#43483F">• Today: Brief &amp; Action Cards</text>
+    <text x="18" y="74" font-size="12" fill="#43483F">• Ask: Voice &amp; Chat Q&amp;A</text>
+    <text x="18" y="94" font-size="12" fill="#43483F">• Insights: Spend, Renewals, Loops</text>
+    <text x="18" y="114" font-size="12" fill="#43483F">• You: Memory, Quiet Hours, Sync</text>
+  </g>
+
+  <g transform="translate(72, 430)" filter="url(#cardShadow)">
+    <rect width="272" height="82" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Home Screen Widgets</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">Daily Brief &amp; Action Cards</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">Silent FCM background sync</text>
+  </g>
+
+  <g transform="translate(72, 530)" filter="url(#cardShadow)">
+    <rect width="272" height="74" rx="16" fill="#CBEBBD"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#0F270B">FirebaseMessagingService</text>
+    <text x="18" y="52" font-size="12" fill="#131F0E">High-priority &amp; bundled pushes</text>
+  </g>
+
+  <!-- Column 2: FastAPI Backend -->
+  <rect x="430" y="112" width="356" height="516" rx="24" fill="#FFFFFF" stroke="#3A5E31" stroke-width="2" filter="url(#cardShadow)"/>
+  <text x="608" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#3A5E31" letter-spacing="0.5">CLOUD RUN BACKEND (PYTHON FASTAPI)</text>
+
+  <g transform="translate(454, 174)">
+    <rect width="308" height="92" rx="16" fill="#F1F3EA" stroke="#C3C8BC" stroke-width="1"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Deterministic Guardrails</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">• OTP &amp; small UPI noise suppression</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">• Quiet hours (10 PM–7 AM) &amp; meeting hold</text>
+  </g>
+
+  <g transform="translate(454, 286)">
+    <rect width="308" height="124" rx="16" fill="#3A5E31"/>
+    <text x="18" y="32" font-size="15" font-weight="800" fill="#FFFFFF">AI Brain (Gemini 3.5)</text>
+    <text x="18" y="56" font-size="12" fill="#CBEBBD">gemini-3.5-flash-lite + flash fallback</text>
+    <text x="18" y="80" font-size="12" fill="#F7F8F2">• Structured JSON TriageBrief output</text>
+    <text x="18" y="100" font-size="12" fill="#F7F8F2">• Cross-channel Order ID &amp; Calendar linking</text>
+  </g>
+
+  <g transform="translate(454, 430)">
+    <rect width="308" height="174" rx="16" fill="#F1F3EA" stroke="#C3C8BC" stroke-width="1"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Specialized Engines</text>
+    <text x="18" y="56" font-size="12.5" fill="#1A1C18">• Finance Ledger: Category burn &amp; renewals</text>
+    <text x="18" y="80" font-size="12.5" fill="#1A1C18">• Commitments: Open loops &amp; due dates</text>
+    <text x="18" y="104" font-size="12.5" fill="#1A1C18">• Watchers: Natural-language alert rules</text>
+    <text x="18" y="128" font-size="12.5" fill="#1A1C18">• 1-Tap Actions: Gmail send, Calendar</text>
+    <text x="18" y="152" font-size="12.5" fill="#1A1C18">• Approval Flows: Multi-step reschedules</text>
+  </g>
+
+  <!-- Column 3: Google Cloud & Workspace -->
+  <rect x="848" y="112" width="304" height="516" rx="24" fill="#E9EDE1" stroke="#C3C8BC" stroke-width="1.5"/>
+  <text x="1000" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#386569" letter-spacing="0.5">GOOGLE CLOUD &amp; WORKSPACE</text>
+
+  <g transform="translate(872, 174)" filter="url(#cardShadow)">
+    <rect width="256" height="96" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Gmail &amp; Calendar APIs</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">Fetch threads, sent mail, events</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">Send replies &amp; create/move events</text>
+  </g>
+
+  <g transform="translate(872, 294)" filter="url(#cardShadow)">
+    <rect width="256" height="96" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Cloud Firestore</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">Persistent briefs, memory facts,</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">spend history, rules &amp; OAuth tokens</text>
+  </g>
+
+  <g transform="translate(872, 414)" filter="url(#cardShadow)">
+    <rect width="256" height="96" rx="16" fill="#FFFFFF"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#1A1C18">Cloud Scheduler &amp; Tasks</text>
+    <text x="18" y="52" font-size="12" fill="#43483F">Briefs at 8 AM, 1:30 PM, 8:30 PM</text>
+    <text x="18" y="70" font-size="12" fill="#43483F">Exact-time deferred reminders</text>
+  </g>
+
+  <g transform="translate(872, 530)" filter="url(#cardShadow)">
+    <rect width="256" height="74" rx="16" fill="#BCEBEE"/>
+    <text x="18" y="30" font-size="14" font-weight="700" fill="#002022">Firebase Cloud Messaging</text>
+    <text x="18" y="52" font-size="12" fill="#002022">Proactive pushes &amp; widget sync</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="348" y1="220" x2="446" y2="220" stroke="#3A5E31" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="397" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#3A5E31">POST /ingest</text>
+
+  <line x1="446" y1="348" x2="348" y2="348" stroke="#3A5E31" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="397" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#3A5E31">REST API</text>
+
+  <line x1="766" y1="220" x2="864" y2="220" stroke="#386569" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <line x1="766" y1="342" x2="864" y2="342" stroke="#386569" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <line x1="864" y1="462" x2="766" y2="462" stroke="#386569" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <line x1="766" y1="567" x2="864" y2="567" stroke="#386569" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- FCM back to Android -->
+  <path d="M 872 586 C 720 656, 480 656, 348 574" fill="none" stroke="#386569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowTeal)"/>
+  <text x="608" y="652" text-anchor="middle" font-size="11" font-weight="700" fill="#386569">Proactive Push &amp; Silent Widget Sync</text>
+</svg>
