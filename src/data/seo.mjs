@@ -31,7 +31,7 @@ export const PAGE_SEO = {
   home: {
     title: "Product Consulting & Site Audits for Publishers | Swami Guru",
     description:
-      "Product consulting and site audits for publishers and content-driven teams, from ex-Condé Nast product lead Swami Guru. Plus build notes from what I ship solo.",
+      "I help publishers keep their readers when search and AI assistants answer first. Product leadership for high-stakes platform moves, audits & launches — Swami Guru.",
   },
   about: {
     title: "Swami Guru | Senior Product Leader & AI-Native Product Builder",

@@ -255,10 +255,8 @@ export default function Home() {
                 transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="serif text-[1.45rem] sm:text-[1.7rem] md:text-[2.1rem] lg:text-[2.32rem] font-normal tracking-tight text-m3-on-surface leading-[1.16] md:leading-[1.14] mb-2.5 md:mb-3 text-balance"
               >
-                Product leadership for{" "}
-                <strong className="font-bold">publishers</strong> making
-                high-stakes platform moves &mdash; without losing traffic or
-                revenue.
+                I help <strong className="font-bold">publishers</strong> keep
+                their readers when search and AI assistants answer first.
               </motion.h1>
 
               <motion.p
@@ -267,7 +265,8 @@ export default function Home() {
                 transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className="text-[13.5px] sm:text-[15px] md:text-base text-m3-on-surface-variant font-medium leading-relaxed mb-3.5 md:mb-4 max-w-2xl"
               >
-                Fixed-scope engagements and fractional leadership for editorial
+                Product leadership for high-stakes platform moves &mdash;
+                fixed-scope engagements and fractional leadership for editorial
                 and content-driven teams.
               </motion.p>
 
