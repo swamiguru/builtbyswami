@@ -961,3 +961,13 @@
 2026-12-15 | T | India / AI | ElevenLabs opens India office in Bengaluru | (Inc42)
 2026-12-15 | T | Global / AI / China | DeepSeek new open model trained on Huawei and Nvidia chips | (SCMP)
 2026-12-15 | T | Global / Social | Threads Friends list up to 50 people | (TechCrunch)
+
+2026-12-29 | 1 | India / News & Commentary / Telecom | WhatsApp SIM Permission prompt rolling out; DoT 12 Dec direction: new accounts bound from 1 Jan, existing get automatic check | WhatsApp now wants your SIM to stay in the phone (Digit, Deccan Herald, BestMediaInfo); carousel; new hard dev vs 12 Dec
+2026-12-29 | 2 | Global / News & Commentary / Security | Apple iOS 27.3.1 fixes exploited MobileBackup zero-day CVE-2026-145459 | Apple patched an iPhone bug already used in attacks (BleepingComputer, Malwarebytes)
+2026-12-29 | 4 | India / Hot Take / Policy (opinion) | MeitY online-safety consultation paper: messaging interoperability, WhatsApp-Arattai | WhatsApp talking to Arattai sounds nice, the paper is the problem; opinion quota (YourStory, Digit, Swarajya)
+2026-12-29 | 5 | India / Hot Take / Space (opinion) | Gaganyaan G1 slips to at least April 2027 per govt to Parliament | Gaganyaan slipping is fine, the 'final phase' updates aren't; opinion quota (NewsBytes, Business Today, ISRO)
+2026-12-29 | T | India / Cybersecurity / Banking | Jio Payments Bank Rs 3.63 cr fraud via vendor system | (Digit)
+2026-12-29 | T | India / Space / Startups | Skyroot Xpanse Tirupati campus, 40 rockets a year | (Inc42)
+2026-12-29 | T | India / Payments / UPI | 30% UPI app cap deadline 31 Dec, extension reportedly likely (new angle: deadline two days out vs 4 Dec tap) | (Inc42)
+2026-12-29 | T | Global / Chips / Policy | Trump won't sign chip export bill, law 1 Jan | (AP via Inquirer)
+2026-12-29 | T | Global / Phones / Rumor | Galaxy S27 could launch end of January 2027, disputed | (Android Authority)

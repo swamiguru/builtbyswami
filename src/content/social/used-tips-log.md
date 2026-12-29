@@ -189,3 +189,5 @@ seed | iOS | Back Tap (double/triple tap back of iPhone)
 2026-12-13 | Truecaller | Unlist your number - Settings > Privacy Center > Deactivate, then truecaller.com/unlisting; up to 24h
 2026-12-14 | Amazon | add a passkey from Login & security so you stop typing your password (old password still works)
 2026-12-15 | AirSewa | escalate a cancelled-flight refund complaint with a tracked grievance number
+
+2026-12-29 | WhatsApp | Passkeys - Settings > Account > Passkeys; confirm with fingerprint, face or screen lock instead of codes, can add more than one (Android + iPhone); paired with SIM-binding story

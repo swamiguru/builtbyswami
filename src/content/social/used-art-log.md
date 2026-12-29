@@ -73,3 +73,9 @@
 2026-12-15 | 2 | flash | gloved hand, envelope at letterbox | violet, ivory, lime
 2026-12-15 | 3 | misprint | butterfly net catching folded note | tomato, cream, lime
 2026-12-15 | 4 | cutout | three hats on a hat stand | teal, paper, lime
+
+2026-12-29 | 1 | cutout | paper kite tied to a steel tent peg | indigo, cream, lime
+2026-12-29 | 2 | flash | ceramic plate mended with lime tape | rust, off-white, lime
+2026-12-29 | 3 | misprint | torn cloakroom ticket on coat and hook | plum, sand, lime
+2026-12-29 | 4 | cutout | two cardboard islands joined by a balsa plank | teal, tan, lime
+2026-12-29 | 5 | misprint | paper rocket on cardboard pad with blank calendar | marigold, ink, lime
